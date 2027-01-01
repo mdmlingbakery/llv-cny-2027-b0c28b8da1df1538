@@ -988,6 +988,31 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
 /* iPhone Low Power Mode blocks autoplay and shows a grey play button over the video; hide it so the still image shows instead (2 Jan 2027 review) */
 video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
 video::-webkit-media-controls{display:none!important}
+
+/* one orange action per screen (2 Jan 2027 review): the "next carriage" links become dark lacquer with a gold hairline; the tin arrows become fine gold chevrons */
+.btn.nextcar{background:linear-gradient(180deg,#3A1710,#24100A);color:#F0DDB4;border:1px solid rgba(201,164,92,.85);box-shadow:0 10px 24px rgba(20,6,2,.28)}
+.btn.nextcar::after{border-color:rgba(201,164,92,.35)}
+.btn.nextcar small{color:#D9BE86}
+.btn.nextcar:active{background:#1C0B06}
+.tinarr{background:rgba(255,248,234,.9);border:1px solid rgba(160,122,58,.9);box-shadow:0 3px 10px rgba(60,30,10,.18)}
+.tinarr::before{width:8px;height:8px;border-color:#8A6A2E;border-width:1.5px 1.5px 0 0}
+.enc .tap{background:#8A6A2E;box-shadow:0 0 0 2px rgba(255,246,228,.9),0 1px 4px rgba(60,30,10,.4)}
+
+/* short phones (2 Jan 2027 review): a slimmer letterhead and question so the box being filled in shows; the Wire Room finish no longer sits over the word card */
+@media (max-height:700px){
+  #write .ask{padding:4px 8px 10px}
+  #write .rom{font-size:12px;gap:10px}
+  #write .ask .kick{margin-top:8px;font-size:13.5px}
+  #write .ask h2{font-size:20px;line-height:1.15;min-height:0}
+  #write .form-head{padding-bottom:8px}
+  #write .form-head img{height:24px}
+  #write .form-head .tg{margin-top:6px}
+  #write .form-head .sub{display:none}
+  #write .form-meta{display:none}
+  #wire:has(#wr-done:not([hidden])) .wr-slip{display:none}
+  #wire:has(#wr-done:not([hidden])) .wr-top p{display:none}
+}
+@media (max-width:360px){.dock .btn{letter-spacing:.14em;padding-left:16px;padding-right:40px;font-size:11px}.dock .btn::before{right:16px;width:16px}.dock .btn i{right:16px}}
 </style>
 <link rel="preload" as="image" href="assets/env-front.webp"><link rel="preload" as="image" href="assets/env-flap.webp"><link rel="preload" as="image" href="assets/env-flap-in.webp"><link rel="preload" as="image" href="assets/env-front-open.webp">
 </head>
@@ -1012,7 +1037,7 @@ video::-webkit-media-controls{display:none!important}
     <span class="kick" id="cv-k">The Voyage Home</span>
     <h1 id="cv-h">The Telegram Office</h1>
     <span class="hair"></span>
-    <p id="cv-p">Going home for reunion dinner once began with a telegram. Send one from our train, with a tin of our cookies enclosed. It's imaginary. For now.</p>
+    <p id="cv-p">Going home for reunion dinner once began with a telegram. Send one from our train, with a tin of our cookies enclosed.</p>
     <button class="btn" id="go-write"><span id="cv-b">Board The Train</span><i></i></button>
     <div class="walks"><a class="walk" id="cv-walk" href="#write">Write A Telegram</a><a class="walk" id="cv-draw" href="#enter">This Week's Draw</a><a class="walk" id="cv-photo" href="#studio">Take A Portrait</a><a class="walk" id="cv-story" href="#">The Story</a><a class="walk" id="cv-again" href="#" hidden>Read It Again</a></div>
     <p class="fine" id="cv-f">Six carriages to walk through. Some telegrams come true.</p>
@@ -1099,7 +1124,7 @@ video::-webkit-media-controls{display:none!important}
       <div class="tofrom"><div><i>For</i><span id="w-to"></span></div><div><i>From</i><span id="w-from"></span></div></div>
       <div class="strips" id="strips"></div>
       <a class="enc" id="enc" target="_blank" rel="noopener">
-        <div class="ph"><img id="enc-img" alt=""><b class="tap" aria-hidden="true"></b><span class="stamp">Imaginary</span></div>
+        <div class="ph"><img id="enc-img" alt=""><b class="tap" aria-hidden="true"></b><span class="stamp">Enclosed</span></div>
         <div class="t"><span id="enc-name"></span><em id="enc-flav"></em><span class="see">See the real cookies<i aria-hidden="true"></i></span></div>
       </a>
       <div class="foil" aria-hidden="true"></div>
@@ -1269,9 +1294,9 @@ video::-webkit-media-controls{display:none!important}
   </div>
 </div>
 
-<script src="desk.js?v=01020149"></script>
-<script src="booth-art.js?v=01020149"></script>
-<script src="booth.js?v=01020149"></script>
+<script src="desk.js?v=01020157"></script>
+<script src="booth-art.js?v=01020157"></script>
+<script src="booth.js?v=01020157"></script>
 <script>
 /* ---------- content: every word and product a visitor sees comes from here ---------- */
 /* Names and flavour notes are taken from the lalevain.com listings (read 16 Dec 2026). */
@@ -1292,7 +1317,7 @@ const COOKIES = [
   {id:'choc-almond',        short:'Chocolate Almond Truffle', name:'Chocolate Almond Truffle Cookies',              slug:'cny-chocolate-almond-truffle-cookies/',              flav:'Rich cocoa and almond, studded with dark chocolate chips all the way through.'}
 ];
 const STARTS = [
-  {id:'host',  label:'Coming to yours',     text:'ARRIVING AT YOURS HUNGRY AS USUAL STOP\nBRINGING ONLY THIS TELEGRAM STOP\nTHE COOKIES ARE IMAGINARY STOP\nMY APPETITE IS REAL STOP'},
+  {id:'host',  label:'Coming to yours',     text:'ARRIVING AT YOURS HUNGRY AS USUAL STOP\nBRINGING THE COOKIES STOP\nSAVE ME THE GOOD CHAIR STOP'},
   {id:'far',   label:"Can't make it home",  text:'SORRY I CANNOT MAKE IT BACK THIS YEAR STOP\nSENDING COOKIES IN MY PLACE STOP\nTHEY BEHAVE BETTER AT DINNER STOP'},
   {id:'folks', label:'Mum and Dad',         text:'YES I HAVE EATEN STOP\nYES I AM WEARING RED STOP\nNO NEWS ON THE OTHER MATTER STOP\nSEE YOU AT DINNER STOP'},
   {id:'work',  label:'A colleague',         text:'THIS TELEGRAM COULD HAVE BEEN AN EMAIL STOP\nIT CAME WITH COOKIES INSTEAD STOP\nYOU ARE WELCOME STOP'},
@@ -1349,7 +1374,7 @@ const TERMS = [
   'La Levain reserves the right to amend or interpret the giveaway and these terms.',
   'Each entry needs a name, a Singapore mobile number and an email. They are used to run this draw, to keep it to one ticket per person each week, and to reach the winner. They are used for La Levain news only if you tick that box.'
 ];
-const REPLY = 'Received your imaginary cookies. Very filling. Kindly send real ones.';
+const REPLY = 'Received your telegram and your tin. Kindly save me a seat.';
 const FRONT = ['chicken-rice','cereal-prawn'];
 /* marks as printed in the CNY 2027 brochure */
 const MARK = {'chicken-rice':'New','cereal-prawn':'New','oolong':'New','lime-berry':'New','choc-almond':'New','pineapple':'Signature','osmanthus-pineapple':'Signature','dark-cocoa':'Signature','pistachio':'Signature','orange-macadamia':'Signature'};   /* the two at the front table of the dining car */
@@ -1455,6 +1480,8 @@ function setStep(n, quiet){
   const cur = [null,'#s-to','#s-from','#s-tin','#s-msg'][step]; $(cur).classList.remove('stepin'); void $(cur).offsetWidth; $(cur).classList.add('stepin');
   $('#ask-q').classList.remove('stepin'); void $('#ask-q').offsetWidth; $('#ask-q').classList.add('stepin');
   window.scrollTo(0,0);
+  /* on short phones bring the box being filled in above the Back/Next bar (2 Jan 2027 review) */
+  requestAnimationFrame(() => { const f = $(cur), d = $('.dock'); if(!f || !d) return; const top = d.getBoundingClientRect().top, r = f.getBoundingClientRect(); const want = step === 4 ? r.top + 150 : r.bottom; if(want > top - 10){ const sc = document.scrollingElement; const by = want - top + 22; sc.scrollTop += by; const el = $('#write'); if(el.scrollHeight > el.clientHeight + 2) el.scrollTop += by; } });
   if(!quiet){ if(step === 1) $('#to').focus({preventScroll:true}); if(step === 2) $('#from').focus({preventScroll:true}); }
 }
 function next(){ audio(); if(step < 4){ ret(); setStep(step + 1); } else if(ready()) send(mine()); }
@@ -1634,7 +1661,7 @@ function actions(c){
     a.textContent = 'Demand The Real Thing'; a.onclick = () => shareOut({kick:'Your reply, ready to send', title:'Demand The Real Thing', text:REPLY, url:shop});
     b.textContent = 'Walk The Train'; b.href = '#dining';
     $('#prize-text').innerHTML = PRIZE.line + ' <b>' + PRIZE.name + '</b>';
-    $('#note').textContent = 'The tin is imaginary. The cookies are real: tap See The Real Cookies.';
+    $('#note').textContent = 'Every cookie in the tin is on our real menu. Tap See The Real Cookies.';
   }else if(view === 'own'){
     $('#act-main-t').textContent = 'Make It Real'; m.onclick = () => window.open(shop, '_blank', 'noopener');
     a.textContent = 'Send Another'; a.onclick = () => { reset(); nav('write'); };
@@ -1692,7 +1719,7 @@ function dispatched(d){
 function sentInit(){
   if(!lastSent){ nav('write'); return; }
   const c = byId(lastSent.cookie);
-  $('#sent-line').innerHTML = ['ONE TELEGRAM FOR ' + lastSent.to + ' STOP', 'ENCLOSED ONE IMAGINARY TIN OF ' + c.short.toUpperCase() + ' STOP', 'ON THE WIRE STOP'].map(ink).join('<br>');
+  $('#sent-line').innerHTML = ['ONE TELEGRAM FOR ' + lastSent.to + ' STOP', 'ENCLOSED ONE TIN OF ' + c.short.toUpperCase() + ' STOP', 'ON THE WIRE STOP'].map(ink).join('<br>');
   $('#sent-real').href = SHOP + c.slug; $('#resend').onclick = () => send(lastSent);
   $('#sent-prize-img').src = PRIZE.img; $('#sent-prize-img').alt = PRIZE.name; $('#sent-prize-text').innerHTML = PRIZE.line + ' <b>' + PRIZE.name + '</b>';
 }
@@ -2042,7 +2069,7 @@ function coverText(){
   $('#cv-again').hidden = !(inbound && inboundSeen);
   $('#cv-k').textContent = inb ? 'A telegram has arrived' : 'The Voyage Home';
   $('#cv-h').textContent = inb ? 'For ' + tc(inbound.to) : 'The Telegram Office'; $('#cv-h').classList.toggle('name', !!inb);
-  $('#cv-p').textContent = inb ? 'Sent down the wire by ' + tc(inbound.from) + ", from La Levain's Chinese New Year train, with something enclosed." : got ? (who || 'Someone') + " sent you a telegram. Write one back from the train, with a tin of our cookies enclosed. It's imaginary. For now." : "Going home for reunion dinner once began with a telegram. Send one from our train, with a tin of our cookies enclosed. It's imaginary. For now.";
+  $('#cv-p').textContent = inb ? 'Sent down the wire by ' + tc(inbound.from) + ", from La Levain's Chinese New Year train, with something enclosed." : got ? (who || 'Someone') + " sent you a telegram. Write one back from the train, with a tin of our cookies enclosed." : "Going home for reunion dinner once began with a telegram. Send one from our train, with a tin of our cookies enclosed.";
   $('#cv-b').textContent = inb ? 'Receive Telegram' : got ? (who ? 'Reply To ' + who : 'Send A Reply') : 'Board The Train'; $('#cv-walk').textContent = got ? 'Board The Train' : 'Write A Telegram'; $('#cv-walk').setAttribute('href', got ? '#dining' : '#write'); $('#cv-walk').hidden = !!inb; $('#cv-draw').hidden = !!inb; $('#cv-story').hidden = !!inb;
   $('#cv-f').textContent = inb ? 'Best with the sound on.' : 'Six carriages to walk through. Some telegrams come true.';
 }
