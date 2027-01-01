@@ -952,6 +952,11 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
 .mb-face,.mb-back{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .mb-face>.mb-leaf{position:absolute;top:0;bottom:0;transform:none!important;transition:none;box-shadow:none}
 .mb-back{transform:rotateY(180deg);background:#EFE5CE url(assets/menu/page.jpg) center/cover}
+/* the cover is cloth all the way through: no cream paper behind it, at its joins or on its inside face (2 Jan 2027, Kien: a white border while it turns) */
+.mb-leaf[data-i="0"]{background-color:#9C3B1D}
+.mb-flip.cov .mb-back{background:linear-gradient(90deg,#6E2712,#8A3219 60%,#7A2B15)}
+.mb-flip.cov .mb-face>.mb-leaf{background-color:#9C3B1D}
+.mb-seg>.mb-face,.mb-seg>.mb-back{right:-1px}
 .mb-face::after,.mb-back::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(60,30,5,.0),rgba(60,30,5,.16));opacity:var(--sh,0)}
 .mb.turning .mb-leaf.hide{visibility:hidden}
 </style>
@@ -1235,9 +1240,9 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
   </div>
 </div>
 
-<script src="desk.js?v=01012308"></script>
-<script src="booth-art.js?v=01012308"></script>
-<script src="booth.js?v=01012308"></script>
+<script src="desk.js?v=01012321"></script>
+<script src="booth-art.js?v=01012321"></script>
+<script src="booth.js?v=01012321"></script>
 <script>
 /* ---------- content: every word and product a visitor sees comes from here ---------- */
 /* Names and flavour notes are taken from the lalevain.com listings (read 16 Dec 2026). */
@@ -1744,7 +1749,7 @@ function mbFlip(d, held){
   const mb = $('#mb'), moving = mb.querySelector('.mb-leaf[data-i="' + (d > 0 ? from : to) + '"]');
   if(reduce() || !moving || !moving.animate){ if(held) return null; MB.at = to; mbShow(); mbSound(); return null; }
   MB.busy = true; const N = 6, W = mb.clientWidth, dur = 1050, fwd = d > 0;
-  const flip = document.createElement('div'); flip.className = 'mb-flip'; let parent = flip; const segs = [];
+  const flip = document.createElement('div'); flip.className = 'mb-flip' + (moving.dataset.i === '0' ? ' cov' : ''); let parent = flip; const segs = [];
   for(let k = 0; k < N; k++){
     const s = document.createElement('div'); s.className = 'mb-seg'; s.style.width = (k ? 100 : 100 / N) + '%';
     const f = document.createElement('div'); f.className = 'mb-face'; const c = moving.cloneNode(true); c.classList.remove('turned','hide'); c.classList.add('now'); c.style.left = (-k * W / N) + 'px'; c.style.width = W + 'px'; c.setAttribute('inert', '');
