@@ -125,9 +125,12 @@ function stGlass(){
    now decides the card or strip itself, so the camera frames for it and what develops and saves is that shape, with no backdrop added.
    A card mount is one 4:5 drawing: its top and bottom bands and the window's corners are kept as drawn, and only the plain middle is made taller or shorter. */
 function stCard(){
-  const M = ST_ART.mounts[ST.mount], W = 1080, H0 = 1350, H = ST.shape === 'story' ? 1920 : ST.shape === 'square' ? 1080 : H0, w = M.win;
-  const top = w[1] * H0, bot = (1 - w[3]) * H0;
-  return {M, W, H, H0, x:w[0] * W, y:top, ww:(w[2] - w[0]) * W, hh:H - top - bot, top, bot, c0:H - (1 - M.cap[0]) * H0, below:(M.cap[1] - M.cap[0]) * H0};
+  const M = ST_ART.mounts[ST.mount], W = 1080, H0 = 1350, H = ST.shape === 'story' ? 1920 : ST.shape === 'square' ? 1080 : H0;
+  /* each shape has its own drawing of the mount (2 Jan 2027); the stretched 4:5 below is only a fallback */
+  const v = M.shapes && M.shapes[ST.shape === 'story' || ST.shape === 'square' ? ST.shape : 'print'];
+  if(v){ const q = v.win; return {M, W, H, H0:H, src:v.src, x:q[0] * W, y:q[1] * H, ww:(q[2] - q[0]) * W, hh:(q[3] - q[1]) * H, top:0, bot:0, c0:v.cap[0] * H, below:(v.cap[1] - v.cap[0]) * H}; }
+  const w = M.win, top = w[1] * H0, bot = (1 - w[3]) * H0;
+  return {M, W, H, H0, src:M.src, x:w[0] * W, y:top, ww:(w[2] - w[0]) * W, hh:H - top - bot, top, bot, c0:H - (1 - M.cap[0]) * H0, below:(M.cap[1] - M.cap[0]) * H0};
 }
 function stStrip(){
   if(ST.shape === 'story'){ const W = 1080, H = 1920, m = 64, gap = 28, ph = 200, h = Math.floor((H - m * 2 - ph - gap * 3) / 3); return {W, H, cells:[0,1,2].map(i => ({x:m, y:m + i * (h + gap), w:W - m * 2, h})), plate:{x:m, y:H - m - ph, w:W - m * 2, h:ph}}; }
@@ -212,7 +215,7 @@ async function stCompose(target){
   if(ST.kind === 'cabinet'){
     const k = stCard(), M = k.M, W = k.W, H = k.H, x = k.x, y = k.y, ww = k.ww, hh = k.hh; c.width = W * K; c.height = H * K; g.scale(K, K);
     g.fillStyle = '#1b0c05'; g.fillRect(0, 0, W, H); g.drawImage(stTone(ST.shots[0], (ww + 8) * K, (hh + 8) * K, ST.look), x - 4, y - 4, ww + 8, hh + 8);
-    const art = await stLoad(M.src);
+    const art = await stLoad(k.src);
     if(art){ if(H === k.H0) g.drawImage(art, 0, 0, W, H); else {
       /* five bands down the drawing: top, the window's upper corners, the plain middle (the only part resized), its lower corners, bottom */
       const ah = art.naturalHeight || art.height, aw = art.naturalWidth || art.width, f = ah / k.H0, win0 = k.H0 - k.top - k.bot, keep = Math.min(win0 * .3, hh * .42), mid0 = win0 - keep * 2, mid = hh - keep * 2;

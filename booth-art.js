@@ -15,50 +15,173 @@ const ST_ART = {
  "mounts": [
   {
    "name": "Ivory Crane",
-   "src": "assets/studio/m_ivory.webp",
    "ink": "#6B4A1E",
    "stamp": "#C8551B",
+   "shapes": {
+    "print": {
+     "src": "assets/studio/m_ivory.webp",
+     "cap": [
+      0.7226,
+      0.7974
+     ],
+     "win": [
+      0.2093,
+      0.1622,
+      0.7954,
+      0.7026
+     ]
+    },
+    "story": {
+     "src": "assets/studio/m_ivory_916.webp",
+     "cap": [
+      0.7224,
+      0.8286
+     ],
+     "win": [
+      0.2102,
+      0.1315,
+      0.7912,
+      0.7083
+     ]
+    },
+    "square": {
+     "src": "assets/studio/m_ivory_11.webp",
+     "cap": [
+      0.8069,
+      0.9856
+     ],
+     "win": [
+      0.1926,
+      0.1745,
+      0.8079,
+      0.7787
+     ]
+    }
+   },
+   "src": "assets/studio/m_ivory.webp",
    "cap": [
-    0.845,
-    0.965
+    0.7226,
+    0.7974
    ],
    "win": [
-    0.1979,
-    0.1731,
-    0.8079,
-    0.7843
+    0.2093,
+    0.1622,
+    0.7954,
+    0.7026
    ]
   },
   {
    "name": "Lacquer Peony",
-   "src": "assets/studio/m_orange.webp",
    "ink": "#FBE9C0",
    "stamp": "#FBEBC8",
+   "shapes": {
+    "print": {
+     "src": "assets/studio/m_orange.webp",
+     "cap": [
+      0.8419,
+      0.9563
+     ],
+     "win": [
+      0.2468,
+      0.1985,
+      0.7532,
+      0.7767
+     ]
+    },
+    "story": {
+     "src": "assets/studio/m_orange_916.webp",
+     "cap": [
+      0.7943,
+      0.8755
+     ],
+     "win": [
+      0.1713,
+      0.1883,
+      0.8435,
+      0.7797
+     ]
+    },
+    "square": {
+     "src": "assets/studio/m_orange_11.webp",
+     "cap": [
+      0.8287,
+      0.9856
+     ],
+     "win": [
+      0.1921,
+      0.1866,
+      0.8079,
+      0.7856
+     ]
+    }
+   },
+   "src": "assets/studio/m_orange.webp",
    "cap": [
-    0.85,
-    0.97
+    0.8419,
+    0.9563
    ],
    "win": [
-    0.2355,
-    0.1903,
-    0.7668,
-    0.7884
+    0.2468,
+    0.1985,
+    0.7532,
+    0.7767
    ]
   },
   {
    "name": "Night Express",
-   "src": "assets/studio/m_deco.webp",
    "ink": "#E9CF8E",
    "stamp": "#E9C877",
+   "shapes": {
+    "print": {
+     "src": "assets/studio/m_deco.webp",
+     "cap": [
+      0.8585,
+      0.9885
+     ],
+     "win": [
+      0.1995,
+      0.1637,
+      0.8014,
+      0.8152
+     ]
+    },
+    "story": {
+     "src": "assets/studio/m_deco_916.webp",
+     "cap": [
+      0.7083,
+      0.8591
+     ],
+     "win": [
+      0.1995,
+      0.1143,
+      0.8009,
+      0.676
+     ]
+    },
+    "square": {
+     "src": "assets/studio/m_deco_11.webp",
+     "cap": [
+      0.8329,
+      0.9856
+     ],
+     "win": [
+      0.2139,
+      0.2111,
+      0.7861,
+      0.7819
+     ]
+    }
+   },
+   "src": "assets/studio/m_deco.webp",
    "cap": [
-    0.885,
-    0.985
+    0.8585,
+    0.9885
    ],
    "win": [
-    0.2037,
-    0.1671,
-    0.7969,
-    0.813
+    0.1995,
+    0.1637,
+    0.8014,
+    0.8152
    ]
   }
  ],
