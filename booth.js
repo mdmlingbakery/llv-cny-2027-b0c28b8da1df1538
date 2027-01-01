@@ -76,6 +76,7 @@ function stBuild(){
     <div class="st-bar st-after" id="st-after">
       <span class="kick" id="st-p-k">From the darkroom</span><b class="st-p-h" id="st-p-h">Your portrait is developing</b>
       <div class="st-acts" id="st-acts" hidden>
+        <div class="st-row st-shape"><span class="printed">Shape</span><div class="st-chips" id="st-shapes"></div></div>
         <button class="btn" id="st-save"><span>Save The Portrait</span><i></i></button>
         <div class="st-two"><button class="btn line" id="st-send">Send It</button><button class="btn line" id="st-again">Sit Again</button></div>
         <button class="plink" id="st-link">Copy the link to the studio</button>
@@ -128,14 +129,14 @@ async function stOpenCam(){
 }
 async function stStartCam(){
   stStop(); const v = stQ('#st-video');
-  try{ ST.stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:ST.facing, width:{ideal:1920}, height:{ideal:1080}}, audio:false}); }
+  try{ ST.stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:ST.facing, width:{ideal:2560}, height:{ideal:1440}}, audio:false}); }
   catch(e){ ST.stream = null; stIntro(); stSay(e && e.name === 'NotAllowedError' ? 'The camera was not allowed. Use photos from your phone.' : 'The camera is not available here. Use photos from your phone.'); return; }
   if(!document.getElementById('studio').classList.contains('on') || stQ('#st-cam').hidden){ stStop(); return; }
   v.srcObject = ST.stream; v.classList.toggle('mirror', ST.facing === 'user'); try{ await v.play(); }catch(e){}
 }
 function stGrab(){
   const v = stQ('#st-video'), need = stNeed(), ar = need.w / need.h, vw = v.videoWidth, vh = v.videoHeight; let sw = vw, sh = vw / ar; if(sh > vh){ sh = vh; sw = vh * ar; }
-  const c = document.createElement('canvas'); c.width = Math.round(Math.min(sw, 1600)); c.height = Math.round(c.width / ar); const g = c.getContext('2d');
+  const c = document.createElement('canvas'); c.width = Math.round(Math.min(sw, 2400)); c.height = Math.round(c.width / ar); const g = c.getContext('2d');
   if(ST.facing === 'user'){ g.translate(c.width, 0); g.scale(-1, 1); } g.drawImage(v, (vw - sw) / 2, (vh - sh) / 2, sw, sh, 0, 0, c.width, c.height);
   return stKeep(c);
 }
@@ -155,7 +156,7 @@ function stFromFiles(e){
   Promise.all(files.map(f => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = URL.createObjectURL(f); }))).then(ims => {
     ims = ims.filter(Boolean); if(!ims.length){ stSay('That photo could not be opened. Try another.'); return; }
     const need = stNeed(), ar = need.w / need.h; ST.shots = [];
-    for(let k = 0; k < ST.KINDS[ST.kind].n; k++){ const im = ims[k % ims.length], c = document.createElement('canvas'); c.width = 1200; c.height = Math.round(1200 / ar); stCover(c.getContext('2d'), im, 0, 0, c.width, c.height); ST.shots.push(stKeep(c)); }
+    for(let k = 0; k < ST.KINDS[ST.kind].n; k++){ const im = ims[k % ims.length], c = document.createElement('canvas'); c.width = 2000; c.height = Math.round(2000 / ar); stCover(c.getContext('2d'), im, 0, 0, c.width, c.height); ST.shots.push(stKeep(c)); }
     stFinish(); });
 }
 
@@ -190,22 +191,24 @@ function stPostmark(g, cx, cy, r, ink){
 }
 async function stCompose(target){
   const c = target || stQ('#st-canvas'); if(!c || !ST.shots.length) return null; const g = c.getContext('2d');
+  /* the picture that is printed and saved is made at twice the size of the preview (2 Jan 2027, Kien: sharper photographs) */
+  const K = target ? 2 : 1;
   try{ await Promise.all([document.fonts.load('italic 500 40px "Cormorant Garamond"'), document.fonts.load('600 20px "Josefin Sans"'), document.fonts.load('20px "Special Elite"')]); }catch(e){}
   const name = ST.name || '', sub = 'LA LEVAIN  ·  CHINESE NEW YEAR 2027';
   if(ST.kind === 'cabinet'){
-    const M = ST_ART.mounts[ST.mount], W = 1080, H = 1350, w = M.win; c.width = W; c.height = H;
+    const M = ST_ART.mounts[ST.mount], W = 1080, H = 1350, w = M.win; c.width = W * K; c.height = H * K; g.scale(K, K);
     const x = w[0] * W, y = w[1] * H, ww = (w[2] - w[0]) * W, hh = (w[3] - w[1]) * H;
-    g.fillStyle = '#1b0c05'; g.fillRect(0, 0, W, H); g.drawImage(stTone(ST.shots[0], ww + 8, hh + 8, ST.look), x - 4, y - 4);
+    g.fillStyle = '#1b0c05'; g.fillRect(0, 0, W, H); g.drawImage(stTone(ST.shots[0], (ww + 8) * K, (hh + 8) * K, ST.look), x - 4, y - 4, ww + 8, hh + 8);
     const art = await stLoad(M.src); if(art) g.drawImage(art, 0, 0, W, H);
     const c0 = M.cap[0] * H, below = (M.cap[1] - M.cap[0]) * H; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = M.ink;
     if(name){ let fs = Math.min(56, below * .46); g.font = 'italic 500 ' + fs + 'px "Cormorant Garamond", Georgia, serif'; while(g.measureText(name).width > ww * .72 && fs > 26){ fs -= 2; g.font = 'italic 500 ' + fs + 'px "Cormorant Garamond", Georgia, serif'; } g.fillText(name, W / 2, c0 + below * .36); }
     g.font = '400 16px "Josefin Sans", sans-serif'; try{ g.letterSpacing = '3px'; }catch(e){} g.globalAlpha = .9; g.fillText(sub, W / 2, c0 + below * (name ? .8 : .5)); g.globalAlpha = 1; try{ g.letterSpacing = '0px'; }catch(e){}
     stPostmark(g, x + ww - 74, y + hh - 62, 92, M.stamp);
   }else{
-    const L = ST.STRIP, P = ST_ART.papers[ST.paper]; c.width = L.W; c.height = L.H;
+    const L = ST.STRIP, P = ST_ART.papers[ST.paper]; c.width = L.W * K; c.height = L.H * K; g.scale(K, K);
     const paper = await stLoad(P.src); if(paper) stCover(g, paper, 0, 0, L.W, L.H); else { g.fillStyle = '#F3E7CC'; g.fillRect(0, 0, L.W, L.H); }
     L.cells.forEach((cell, i) => { g.fillStyle = P.edge; g.fillRect(cell.x - 10, cell.y - 10, cell.w + 20, cell.h + 20); g.strokeStyle = P.line; g.lineWidth = 2; g.strokeRect(cell.x - 6, cell.y - 6, cell.w + 12, cell.h + 12);
-      const s = ST.shots[i] || ST.shots[ST.shots.length - 1]; g.drawImage(stTone(s, cell.w, cell.h, ST.look), cell.x, cell.y); });
+      const s = ST.shots[i] || ST.shots[ST.shots.length - 1]; g.drawImage(stTone(s, cell.w * K, cell.h * K, ST.look), cell.x, cell.y, cell.w, cell.h); });
     const p = L.plate; g.fillStyle = P.edge; g.fillRect(p.x - 10, p.y, p.w + 20, p.h); g.strokeStyle = P.line; g.lineWidth = 2; g.strokeRect(p.x - 4, p.y + 6, p.w + 8, p.h - 12);
     g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = P.ink; const tx = p.x + 22, tw = p.w - 44 - 150;
     if(name){ let fs = 46; g.font = 'italic 500 ' + fs + 'px "Cormorant Garamond", Georgia, serif'; while(g.measureText(name).width > tw && fs > 24){ fs -= 2; g.font = 'italic 500 ' + fs + 'px "Cormorant Garamond", Georgia, serif'; } g.fillText(name, tx, p.y + p.h * .38); }
@@ -225,7 +228,7 @@ function stFinish(){
 
 /* ---------- the print: out of the cabinet's slot, then it develops ---------- */
 async function stPrint(){
-  audio(); const tmp = document.createElement('canvas'); await stCompose(tmp); ST.out = tmp;
+  audio(); const tmp = document.createElement('canvas'); await stCompose(tmp); ST.print = tmp; ST.out = tmp; stShapes();
   stView('st-print'); const out = stQ('#st-out'), ch = stQ('#st-chute'), s = ST_ART.slot, cab = ST.kind === 'cabinet';
   /* the chute starts at the slot and runs down the velvet; the print is a little narrower than the slot */
   const rig = stQ('#st-cab').getBoundingClientRect(), sw = (s[2] - s[0]) * rig.width, room = innerHeight - (rig.top + s[1] * rig.height) - (innerHeight < 720 ? 232 : 286);
@@ -240,7 +243,32 @@ async function stPrint(){
   at(() => { stThud(); out.classList.add('dev'); }, done);
   at(() => { stQ('#st-p-k').textContent = cab ? 'A cabinet portrait' : 'A carriage strip'; stQ('#st-p-h').textContent = ST.name ? ST.name : 'Ready to keep'; stQ('#st-acts').hidden = false; if(typeof play === 'function') play('bell', .35); }, done + (quick ? 200 : 2600));
 }
-const stFile = () => new Promise(res => ST.out.toBlob(b => res(b ? new File([b], ST.kind === 'cabinet' ? 'la-levain-portrait.jpg' : 'la-levain-carriage-strip.jpg', {type:'image/jpeg'}) : null), 'image/jpeg', .94));
+/* THE SHAPE IT IS SAVED IN (2 Jan 2027, Kien: give a choice of shapes). The print itself never changes: for a story (9:16) or a post (4:5)
+   it is laid on a black lacquer table with a fine gold line, so nothing is cropped. */
+ST.shape = 'print';
+async function stShape(){
+  const src = ST.print; if(!src) return; const nat = src.width / src.height, list = stShapeList();
+  const sh = list.find(s => s[0] === ST.shape) || list[0]; if(!sh[2] || Math.abs(sh[2] - nat) < .02){ ST.out = src; return; }
+  const c = document.createElement('canvas'); c.width = 2160; c.height = Math.round(2160 / sh[2]); const g = c.getContext('2d'), W = c.width, H = c.height;
+  const bg = await stLoad('assets/studio/p_black.jpg'); if(bg) stCover(g, bg, 0, 0, W, H); else { g.fillStyle = '#1C100A'; g.fillRect(0, 0, W, H); }
+  const v = g.createRadialGradient(W / 2, H / 2, W * .3, W / 2, H / 2, H * .75); v.addColorStop(0, 'rgba(10,4,2,0)'); v.addColorStop(1, 'rgba(10,4,2,.6)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
+  g.strokeStyle = 'rgba(201,164,92,.75)'; g.lineWidth = 3; g.strokeRect(54, 54, W - 108, H - 108); g.lineWidth = 1.5; g.strokeRect(70, 70, W - 140, H - 140);
+  const foot = 190, k = Math.min((W - 300) / src.width, (H - 300 - foot) / src.height), pw = src.width * k, ph = src.height * k, px = (W - pw) / 2, py = (H - foot - ph) / 2 + 20;
+  g.save(); g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 70; g.shadowOffsetY = 30; g.fillStyle = '#000'; g.fillRect(px, py, pw, ph); g.restore(); g.drawImage(src, px, py, pw, ph);
+  const ft = g.createLinearGradient(0, H - 300, 0, H - 72); ft.addColorStop(0, 'rgba(14,6,3,0)'); ft.addColorStop(.45, 'rgba(14,6,3,.88)'); ft.addColorStop(1, 'rgba(14,6,3,.88)'); g.fillStyle = ft; g.fillRect(72, H - 300, W - 144, 228);
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#E9CF8E'; g.font = '400 30px "Josefin Sans", sans-serif'; try{ g.letterSpacing = '8px'; }catch(e){}
+  g.fillText('LA LEVAIN  ·  THE VOYAGE HOME', W / 2, H - 172); try{ g.letterSpacing = '0px'; }catch(e){}
+  g.font = 'italic 500 38px "Cormorant Garamond", Georgia, serif'; g.fillStyle = '#D8C29A'; g.fillText(SITE_URL.replace(/^https?:\/\//, '').replace(/\/$/, ''), W / 2, H - 118);
+  ST.out = c;
+}
+const stShapeList = () => ST.kind === 'cabinet' ? [['print','Portrait 4:5',0], ['story','Story 9:16',9 / 16], ['square','Square 1:1',1]] : [['print','Strip',0], ['story','Story 9:16',9 / 16], ['post','Post 4:5',4 / 5]];
+function stShapes(){
+  const list = stShapeList(); if(!list.some(s => s[0] === ST.shape)) ST.shape = 'print'; const el = stQ('#st-shapes'); if(!el) return;
+  el.innerHTML = list.map(s => '<button type="button" data-s="' + s[0] + '" aria-pressed="' + (ST.shape === s[0]) + '">' + s[1] + '</button>').join('');
+  el.querySelectorAll('button').forEach(b => b.onclick = async () => { ST.shape = b.dataset.s; stShapes(); await stShape(); stSay(ST.shape === 'print' ? 'It will be saved as the print itself.' : 'It will be saved as a ' + (list.find(s => s[0] === ST.shape) || list[0])[1] + ' picture.'); });
+  stShape();
+}
+const stFile = () => new Promise(res => ST.out.toBlob(b => res(b ? new File([b], ST.kind === 'cabinet' ? 'la-levain-portrait.jpg' : 'la-levain-carriage-strip.jpg', {type:'image/jpeg'}) : null), 'image/jpeg', .95));
 async function stSave(){
   const f = await stFile(); if(!f) return;
   if(navigator.canShare && navigator.canShare({files:[f]}) && typeof coarse === 'function' && coarse()){ try{ await navigator.share({files:[f]}); return; }catch(e){ if(e && e.name === 'AbortError') return; } }

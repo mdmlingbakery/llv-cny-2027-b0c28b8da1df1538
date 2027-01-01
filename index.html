@@ -840,6 +840,31 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
 .st-finish.is-strip .st-name input{width:100%;flex:none}
 @media (max-height:720px){.st-finish.is-strip .st-prev canvas{max-height:calc(100dvh - 250px)}.st-finish.is-strip .st-opts{gap:9px}}
 @media (prefers-reduced-motion:reduce){.st-count.go,.st-pop.go{animation-duration:.01s}.st-chute canvas.wet.dev{transition:none!important}}
+/* Wire Room: show where to press (2 Jan 2027, Kien: people do not know how a telegraph key works) */
+.wr-spot{position:absolute;left:var(--x,50%);top:var(--y,70%);width:var(--kn,66px);height:var(--kn,66px);margin:calc(var(--kn,66px) / -2) 0 0 calc(var(--kn,66px) / -2);z-index:2;pointer-events:none;font-style:normal}
+.wr-spot b{position:absolute;inset:-7px;border-radius:50%;border:2px solid #FFD9A0;box-shadow:0 0 14px rgba(255,190,110,.7),inset 0 0 10px rgba(255,190,110,.35);animation:wrspot 1.5s ease-out infinite}
+.wr-spot b::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #FFD9A0;animation:wrring 1.5s ease-out infinite}
+@keyframes wrspot{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes wrring{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+.wr-spot em{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-style:normal;font-size:8.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#FFF1D6;text-align:center;line-height:1.35;width:min-content;text-shadow:0 1px 4px #000}
+.wr-key.down .wr-spot b{animation:none;transform:scale(.9);border-color:#F26822;box-shadow:0 0 22px rgba(242,104,34,.9),inset 0 0 16px rgba(242,104,34,.5)}
+.wr-key.down .wr-spot b::after{animation:none;opacity:0}
+.wr-key.down .wr-spot em{opacity:0}
+.wr-key.used .wr-spot em{display:none}
+.wr-key.used .wr-spot b::after{display:none}
+.wr-key.used .wr-spot b{animation:none;opacity:.55}
+.wr-key.down img{transform:none!important}
+.wr-how{bottom:auto;top:calc(var(--y,70%) - var(--kn,66px) / 2 - 46px);padding:0 16px;line-height:1.5;text-shadow:0 1px 6px #000,0 0 12px #000}
+.wr-done .nextcar{margin-top:10px}
+@media (prefers-reduced-motion:reduce){.wr-spot b,.wr-spot b::after{animation:none}}
+/* the sound button no longer sits on the luggage score */
+.lg-top{padding-right:54px}
+/* Portrait Car (2 Jan 2027): both icons sit on the middle line; the shape choice before saving */
+.st-kinds button{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:11px;padding-left:13px!important}
+.st-kinds i,.st-kinds i.strip,.st-kinds i.cabinet{position:static;grid-row:1 / span 2;transform:none;margin:0;left:auto;top:auto}
+.st-kinds b{align-self:end}.st-kinds span{align-self:start}
+.st-shape{margin:0 0 10px;justify-content:center}.st-shape .printed{width:auto}.st-shape .st-chips{flex:none}
+@media (max-height:720px){.st-shape{margin-bottom:7px}.st-shape .st-chips button{padding:6px 8px 5px;font-size:8.5px}}
 </style>
 <link rel="preload" as="image" href="assets/env-front.webp"><link rel="preload" as="image" href="assets/env-flap.webp"><link rel="preload" as="image" href="assets/env-flap-in.webp"><link rel="preload" as="image" href="assets/env-front-open.webp">
 </head>
@@ -864,9 +889,9 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
     <h1 id="cv-h">The Telegram Office</h1>
     <span class="hair"></span>
     <p id="cv-p">Going home for reunion dinner once began with a telegram. Send one from our train, with a tin of our cookies enclosed. It's imaginary. For now.</p>
-    <button class="btn" id="go-write"><span id="cv-b">Write A Telegram</span><i></i></button>
-    <div class="walks"><a class="walk" id="cv-walk" href="#dining">Walk Down The Train</a><a class="walk" id="cv-draw" href="#enter">This Week's Draw</a><a class="walk" id="cv-photo" href="#studio">Take A Portrait</a><a class="walk" id="cv-story" href="#">The Story</a><a class="walk" id="cv-again" href="#" hidden>Read It Again</a></div>
-    <p class="fine" id="cv-f">Takes under a minute. Some telegrams come true.</p>
+    <button class="btn" id="go-write"><span id="cv-b">Board The Train</span><i></i></button>
+    <div class="walks"><a class="walk" id="cv-walk" href="#write">Write A Telegram</a><a class="walk" id="cv-draw" href="#enter">This Week's Draw</a><a class="walk" id="cv-photo" href="#studio">Take A Portrait</a><a class="walk" id="cv-story" href="#">The Story</a><a class="walk" id="cv-again" href="#" hidden>Read It Again</a></div>
+    <p class="fine" id="cv-f">Six carriages to walk through. Some telegrams come true.</p>
   </div>
 </section>
 
@@ -1041,7 +1066,7 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
       <p class="wr-hint" id="wr-hint"></p>
     </div>
     <div class="wr-desk">
-      <button class="wr-key" id="wr-key" aria-label="Morse key. Quick tap for a dot, hold for a dash."><img src="assets/telegraph-key.jpg?v=2" alt="" draggable="false"><i class="glow"></i><span class="wr-how" id="wr-how">Quick tap for a dot · hold for a dash</span></button>
+      <button class="wr-key" id="wr-key" aria-label="Morse key. Quick tap for a dot, hold for a dash."><img src="assets/telegraph-key.jpg?v=2" alt="" draggable="false"><i class="glow"></i><i class="wr-spot" id="wr-spot"><b></b><em>Press here</em></i><span class="wr-how" id="wr-how">Press the black knob · quick for a dot, hold for a dash</span></button>
       <div class="wr-alt" id="wr-alt"><span>Or use these</span><button id="wr-dot" aria-label="Dot"><i class="d"></i>Dot</button><button id="wr-dash" aria-label="Dash"><i class="a"></i>Dash</button></div>
       <div class="wr-skip" id="wr-skip" hidden><button class="plink" id="wr-skipb">Send your own message in Morse</button></div>
       <div class="wr-skip" id="wr-op" hidden><button class="plink" id="wr-decode">Stuck? Let the operator decode it</button></div>
@@ -1049,16 +1074,17 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
         <span class="kick">Sent down the wire</span><b id="wr-sent"></b><p id="wr-time"></p>
         <button class="btn" id="wr-own"><span>Now Send Your Own</span><i></i></button>
         <a class="btn line" href="#enter" data-draw>Enter The Draw</a>
-        <div class="wr-links"><button class="plink" id="wr-again">Tap it again</button><a class="plink" href="#luggage">On to the Luggage Car</a></div>
+        <div class="wr-links"><button class="plink" id="wr-again">Tap it again</button></div>
+        <a class="btn nextcar" href="#luggage"><small>Next carriage</small>The Luggage Car<i></i></a>
       </div>
       <div class="wr-bar" id="wr-ownbar" hidden>
         <button class="btn" id="wr-send"><span>Send The Code</span><i></i></button>
         <button class="btn line" id="wr-save">Save The Slip</button>
-        <div class="wr-links"><button class="plink" id="wr-back">Back to this week's word</button></div>
+        <div class="wr-links"><button class="plink" id="wr-back">Back to this week's word</button><a class="plink" href="#luggage">Next carriage: pack a case in the Luggage Car</a></div>
       </div>
       <div class="wr-bar" id="wr-inbar" hidden>
         <button class="btn" id="wr-reply"><span>Send One Back</span><i></i></button>
-        <div class="wr-links"><button class="plink" id="wr-learn">Tap this week's word</button></div>
+        <div class="wr-links"><button class="plink" id="wr-learn">Tap this week's word</button><a class="plink" href="#luggage">Next carriage: the Luggage Car</a></div>
       </div>
     </div>
   </div>
@@ -1348,7 +1374,7 @@ const nav = h => { if(location.hash.slice(1) === h) route(); else location.hash 
 /* ---------- sound: a manual typewriter, only after a tap ---------- */
 let ac = null, soundOn = store.get('llv27-sound', true), noise = null, out = null;
 function audio(){
-  try{ ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); }catch(e){ ac = null; return; }
+  try{ ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if(ac.state !== 'running'){ const r = ac.resume(); if(r && r.catch) r.catch(() => {}); } }catch(e){ ac = null; return; }
   if(noise) return;
   noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noise.getChannelData(0); for(let i = 0; i < d.length; i++) d[i] = Math.random()*2 - 1;
   out = ac.createGain(); out.gain.value = .9; out.connect(ac.destination); loadSfx();
@@ -1413,8 +1439,16 @@ function soundUI(){ const b = $('#sound'); b.classList.toggle('off', !soundOn); 
 $('#sound').onclick = e => { e.stopPropagation(); soundOn = !soundOn; store.set('llv27-sound', soundOn); soundUI(); if(soundOn){ audio(); bed(); } else bedStop(); };
 soundUI();
 /* the first tap anywhere wakes the sound (phones allow nothing before it); leaving the tab or locking the phone pauses it */
-document.addEventListener('pointerdown', () => { if(soundOn){ audio(); bed(); } }, {capture:true});
-document.addEventListener('visibilitychange', () => { if(!ac) return; if(document.hidden) ac.suspend(); else if(soundOn) ac.resume(); });
+/* 2 Jan 2027 (Kien: no sound in the Wire Room on his iPhone). Only 'pointerdown' used to wake the sound, and iPhones do not count that as
+   a real touch, so the engine could stay asleep, and after a switch to another app it often never woke. Now every kind of touch wakes it
+   (touchend and click are the ones iPhones accept), and if it still will not run it is thrown away and a fresh one is made. */
+let acTries = 0;
+function soundWake(){ if(!soundOn || document.hidden) return; audio(); bed();
+  if(ac && ac.state !== 'running') setTimeout(() => { if(!ac || ac.state === 'running' || document.hidden || ++acTries > 6) return;
+    try{ ac.close(); }catch(e){} ac = null; noise = null; out = null; rumble = null; audio(); bed(); }, 700); }
+['pointerdown','pointerup','touchend','click','keydown'].forEach(n => document.addEventListener(n, soundWake, {capture:true, passive:true}));
+document.addEventListener('visibilitychange', () => { if(!ac) return; if(document.hidden){ try{ ac.suspend(); }catch(e){} } else soundWake(); });
+addEventListener('pageshow', soundWake); addEventListener('focus', soundWake);
 
 /* ---------- the arrival: real shoot photographs with a slow camera move, then the telegram ---------- */
 let timers = [], typing = null;
@@ -1583,7 +1617,7 @@ $('#tk-save').onclick = async () => {
   try{ g.letterSpacing = '14px'; }catch(x){} g.fillStyle = '#2B1A12'; g.font = "230px 'Special Elite', 'Courier New', monospace"; g.fillText(e.ticket, W / 2 + 7, 860);
   try{ g.letterSpacing = '0px'; }catch(x){} g.fillStyle = '#8A6A3C'; g.font = "500 26px Poppins, sans-serif"; try{ g.letterSpacing = '8px'; }catch(x){} g.fillText("THIS WEEK'S PRIZE", W / 2 + 4, 990);
   try{ g.letterSpacing = '0px'; }catch(x){} g.fillStyle = '#2B1A12'; g.font = "500 54px 'Cormorant Garamond', Georgia, serif"; g.fillText(PRIZE.name, W / 2, 1060);
-  g.font = "italic 36px 'Cormorant Garamond', Georgia, serif"; g.fillStyle = '#5A4630'; g.fillText('The winning number is shown in our draw film' + (PRIZE.announce ? ' on ' + PRIZE.announce : '') + '.', W / 2, 1160);
+  g.font = "italic 36px 'Cormorant Garamond', Georgia, serif"; g.fillStyle = '#5A4630'; g.fillText('The winning number is shown in our draw film', W / 2, PRIZE.announce ? 1138 : 1160); if(PRIZE.announce) g.fillText('on ' + PRIZE.announce + '.', W / 2, 1184);
   c.toBlob(async b => { if(!b) return; const f = new File([b], 'la-levain-ticket-' + e.ticket + '.png', {type:'image/png'});
     try{ if(navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f]}); return; } }catch(x){ if(x && x.name === 'AbortError') return; }
     const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = f.name; document.body.appendChild(a); a.click(); a.parentNode.removeChild(a); }, 'image/png');
@@ -1733,7 +1767,7 @@ const skipFilm = () => { timers.forEach(clearTimeout); timers = []; train(false)
 /* ---------- wiring ---------- */
 /* someone who came in on a telegram keeps it: home offers a reply, and the telegram can be read again */
 const replyTo = d => { state.to = d.from === 'A FRIEND' ? '' : d.from; state.from = d.to === 'YOU' ? '' : d.to; $('#to').value = state.to; $('#from').value = state.from; step = state.to ? (state.from ? 3 : 2) : 1; reset(); nav('write'); };
-$('#go-write').onclick = () => { audio(); if(inbound && !inboundSeen){ inboundSeen = true; arrive(inbound, own ? 'own' : 'in'); } else if(inbound && !own && !store.get('llv27-replied-' + inbound.raw, 0)) replyTo(inbound); else nav('write'); };
+$('#go-write').onclick = () => { audio(); if(inbound && !inboundSeen){ inboundSeen = true; arrive(inbound, own ? 'own' : 'in'); } else if(inbound && !own && !store.get('llv27-replied-' + inbound.raw, 0)) replyTo(inbound); else nav('dining'); };
 $('#cv-again').onclick = e => { e.preventDefault(); audio(); if(inbound) arrive(inbound, own ? 'own' : 'in'); };
 $('#preview').onclick = () => { audio(); if(ready()) arrive(mine(), 'preview'); };
 addEventListener('pointerdown', audio, {once:true});
@@ -1810,8 +1844,8 @@ function coverText(){
   $('#cv-k').textContent = inb ? 'A telegram has arrived' : 'The Voyage Home';
   $('#cv-h').textContent = inb ? 'For ' + tc(inbound.to) : 'The Telegram Office'; $('#cv-h').classList.toggle('name', !!inb);
   $('#cv-p').textContent = inb ? 'Sent down the wire by ' + tc(inbound.from) + ", from La Levain's Chinese New Year train, with something enclosed." : got ? (who || 'Someone') + " sent you a telegram. Write one back from the train, with a tin of our cookies enclosed. It's imaginary. For now." : "Going home for reunion dinner once began with a telegram. Send one from our train, with a tin of our cookies enclosed. It's imaginary. For now.";
-  $('#cv-b').textContent = inb ? 'Receive Telegram' : got ? (who ? 'Reply To ' + who : 'Send A Reply') : 'Write A Telegram'; $('#cv-walk').hidden = !!inb; $('#cv-draw').hidden = !!inb; $('#cv-story').hidden = !!inb;
-  $('#cv-f').textContent = inb ? 'Best with the sound on.' : 'Takes under a minute. Some telegrams come true.';
+  $('#cv-b').textContent = inb ? 'Receive Telegram' : got ? (who ? 'Reply To ' + who : 'Send A Reply') : 'Board The Train'; $('#cv-walk').textContent = got ? 'Board The Train' : 'Write A Telegram'; $('#cv-walk').setAttribute('href', got ? '#dining' : '#write'); $('#cv-walk').hidden = !!inb; $('#cv-draw').hidden = !!inb; $('#cv-story').hidden = !!inb;
+  $('#cv-f').textContent = inb ? 'Best with the sound on.' : 'Six carriages to walk through. Some telegrams come true.';
 }
 const ROUTES = {'':'cover', dining:'dining', write:'write', wire:'wire', luggage:'luggage', studio:'studio', sent:'sent', enter:'enter', terms:'terms'};
 function route(){
@@ -1944,10 +1978,14 @@ function wrCheck(){
 }
 (function(){
   const k = $('#wr-key'); if(!k) return;
+  /* where the knob is on screen: the photo is 1080 x 1446, fills the desk from the bottom, and the black knob sits at 50%, 82% of it */
+  const spot = () => { const w = k.clientWidth, h = k.clientHeight; if(!w || !h) return; const s = Math.max(w / 1080, h / 1446), ih = 1446 * s; const y = (h - ih + ih * .822) / h * 100; k.style.setProperty('--x', '50%'); k.style.setProperty('--y', y.toFixed(1) + '%'); k.style.setProperty('--kn', Math.round(182 * s) + 'px'); };
+  spot(); addEventListener('resize', spot); new ResizeObserver(spot).observe(k); WR.spot = spot;
   const down = e => { if(WR.mode === 'own' || (WR.mode === 'in' && (WR.decoded || WR.playing))){ if(WR.playing){ if(WR.mode === 'own' || WR.decoded) wrStop(); return; } wrPlay(wrMsg()); return; }
     if((WR.mode === 'lesson' && WR.done) || WR.t0) return; audio(); if(e && e.clientX != null){ const r = k.getBoundingClientRect(); k.style.setProperty('--x', (e.clientX - r.left) + 'px'); k.style.setProperty('--y', (e.clientY - r.top) + 'px'); }
     WR.t0 = performance.now(); k.classList.add('down'); wrTone(true); WR.long = setTimeout(() => k.classList.add('long'), DASH_MS); };
-  const up = () => { if(!WR.t0) return; const d = performance.now() - WR.t0; wrTone(false); clearTimeout(WR.long); k.classList.remove('down', 'long'); WR.t0 = 0; wrSym(d < DASH_MS ? '.' : '-'); };
+  let presses = 0;
+  const up = () => { if(!WR.t0) return; if(++presses >= 3) k.classList.add('used'); const d = performance.now() - WR.t0; wrTone(false); clearTimeout(WR.long); k.classList.remove('down', 'long'); WR.t0 = 0; wrSym(d < DASH_MS ? '.' : '-'); };
   k.addEventListener('pointerdown', e => { e.preventDefault(); try{ k.setPointerCapture(e.pointerId); }catch(x){} down(e); });
   k.addEventListener('pointerup', up); k.addEventListener('pointercancel', up);
   k.addEventListener('contextmenu', e => e.preventDefault());
