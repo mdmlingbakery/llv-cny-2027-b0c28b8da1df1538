@@ -916,6 +916,11 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
 .mb-nav button:disabled{opacity:.3;cursor:default}
 .mb-nav span{font-family:var(--font-print);font-style:italic;font-size:15.5px;color:#E4CFA6;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.mb-leaf{transition:none}.mb-open{animation:none}}
+/* Board The Train: the one button the opening waits on */
+.boardgate{position:absolute;left:50%;bottom:max(15%,calc(env(safe-area-inset-bottom) + 70px));z-index:4;width:min(78%,300px);transform:translate(-50%,14px);opacity:0;transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 0 1px rgba(255,226,180,.55) inset,0 16px 34px rgba(40,14,6,.55)}
+.boardgate.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.boardgate{transition:none}}
+@media (max-width:350px){#go-write{letter-spacing:.14em;padding-left:18px}}
 </style>
 <link rel="preload" as="image" href="assets/env-front.webp"><link rel="preload" as="image" href="assets/env-flap.webp"><link rel="preload" as="image" href="assets/env-flap-in.webp"><link rel="preload" as="image" href="assets/env-front-open.webp">
 </head>
@@ -932,6 +937,7 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
   <video src="assets/window.mp4" poster="assets/cover.jpg" muted loop playsinline autoplay preload="auto" aria-label="A woman in a silk cheongsam reads a card at a train window as the countryside passes, cookies and tea on the table beside her"></video>
   <div class="pano" aria-hidden="true"><i class="far"></i><i class="near"></i></div>
   <div class="opening"><img src="assets/llv-logo-white.png" alt=""><span class="hair"></span><span class="kick">Chinese New Year 2027</span><b>The Voyage Home</b></div>
+  <button class="btn boardgate" id="boardgate" hidden><span>Board The Train</span><i></i></button>
   <div class="frame"></div>
   <div class="shade"></div>
   <div class="top"><img src="assets/llv-logo-white.png" alt="La Levain"><span class="label">CNY 2027</span></div>
@@ -940,7 +946,7 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
     <h1 id="cv-h">The Telegram Office</h1>
     <span class="hair"></span>
     <p id="cv-p">Going home for reunion dinner once began with a telegram. Send one from our train, with a tin of our cookies enclosed. It's imaginary. For now.</p>
-    <button class="btn" id="go-write"><span id="cv-b">Board The Train</span><i></i></button>
+    <button class="btn" id="go-write"><span id="cv-b">Walk Down The Train</span><i></i></button>
     <div class="walks"><a class="walk" id="cv-walk" href="#write">Write A Telegram</a><a class="walk" id="cv-draw" href="#enter">This Week's Draw</a><a class="walk" id="cv-photo" href="#studio">Take A Portrait</a><a class="walk" id="cv-story" href="#">The Story</a><a class="walk" id="cv-again" href="#" hidden>Read It Again</a></div>
     <p class="fine" id="cv-f">Six carriages to walk through. Some telegrams come true.</p>
   </div>
@@ -954,7 +960,7 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
     <p>Before you left, you sent word ahead by telegram. Every word was paid for, so people kept it short, and each sentence ended with STOP. It travelled down the wire as dots and dashes, and reached the family as a slip of paper at the door.</p>
     <p class="wire">COMING HOME <i>STOP</i> SAVE ME A SEAT <i>STOP</i></p>
     <p>This Chinese New Year, we've put that journey on one train. Write a telegram to someone you miss, and enclose a tin of our cookies, handmade in Singapore. Tap a word in Morse code in the Wire Room, the way an operator once did. Pack a case in the Luggage Car before the train pulls out.</p>
-    <button class="btn" id="story-go"><span>Board The Train</span><i></i></button>
+    <button class="btn" id="story-go"><span>Take Your Seat</span><i></i></button>
   </div>
 </div>
 <p class="routehint" id="routehint" hidden>Tap any stop above to move along the train. Home takes you back to your seat.</p>
@@ -1857,7 +1863,7 @@ function story(auto, inv){
   const s = $('#story'); if(!s) return;
   if(auto && (store.get('llv27-story', 0) || (typeof inbound !== 'undefined' && inbound && !inboundSeen) || cur !== 'cover')) return;
   const line = $('#story-inv'); line.hidden = !(inv && inv.t); line.innerHTML = inv && inv.t ? '<b>Sent to you</b>' + inv.t : '';
-  $('#story-go span').textContent = inv ? inv.b : 'Board The Train';
+  $('#story-go span').textContent = inv ? inv.b : 'Take Your Seat';
   store.set('llv27-story', 1); s.hidden = false; s.scrollTop = 0; requestAnimationFrame(() => s.classList.add('on'));
 }
 const esc2 = v => String(v).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1875,18 +1881,30 @@ function landing(id){
     : id === 'write' ? {t:'Someone sent you to the Telegram Office, where you write a telegram to someone you miss.', b:'Write A Telegram'}
     : id === 'dining' ? {t:'Someone sent you to the Dining Car, where our cookies are laid out.', b:'Enter The Dining Car'}
     : id === 'enter' ? {t:"Someone sent you to this week's draw on our train.", b:"See This Week's Draw"}
-    : {t:'', b:'Board The Train'};
+    : {t:'', b:'Take Your Seat'};
   story(0, inv);
 }
+/* BOARD THE TRAIN (2 Jan 2027, Kien). The opening no longer runs by itself. It waits on the countryside and the title with one button;
+   the tap boards the train (and is the touch that lets the sound start), and only then does the camera pull back into the carriage. */
 function opening(){
-  const c = $('#cover'); if(opened || reduce()){ c.classList.remove('pre','title'); c.classList.add('ready'); setTimeout(() => story(1), opened ? 700 : 0); opened = true; return; }
-  opened = true; c.classList.add('pre','go'); let over = false;
+  const c = $('#cover'), g = $('#boardgate');
+  if(opened){ c.classList.remove('pre','title'); c.classList.add('ready'); setTimeout(() => story(1), 700); return; }
+  opened = true; c.classList.add('pre','go'); let over = false, boarded = false;
   const t2 = []; const later2 = (f, ms) => t2.push(setTimeout(f, ms));
-  const end = () => { if(over) return; over = true; c.classList.remove('pre','title'); later2(() => { c.classList.add('ready'); story(1); }, 1700); };
+  const done = ms => { if(over) return; over = true; t2.forEach(clearTimeout); c.classList.remove('pre','title'); setTimeout(() => { c.classList.add('ready'); story(1); }, ms); };
   later2(() => c.classList.add('title'), 350);
-  later2(() => c.classList.remove('title'), 3900);
-  later2(end, 4500);
-  c.addEventListener('pointerdown', () => { if(!c.classList.contains('ready')){ t2.forEach(clearTimeout); over = true; c.classList.remove('pre','title'); c.classList.add('ready'); setTimeout(() => story(1), 500); } }, {once:true});
+  later2(() => { g.hidden = false; requestAnimationFrame(() => g.classList.add('on')); }, reduce() ? 0 : 1500);
+  const board = () => {
+    if(boarded) return; boarded = true; audio(); try{ soundWake(); }catch(e){}
+    g.classList.remove('on'); setTimeout(() => g.hidden = true, 500);
+    if(reduce()){ done(0); return; }
+    later2(() => c.classList.remove('title'), 250);
+    later2(() => done(1700), 850);
+    /* a second tap while the camera is pulling back goes straight to the seat */
+    setTimeout(() => c.addEventListener('click', () => { if(!c.classList.contains('ready')) done(300); }, {once:true}), 400);
+  };
+  g.onclick = e => { e.stopPropagation(); board(); };
+  c.addEventListener('click', e => { if(!boarded && c.classList.contains('pre')) board(); });
 }
 /* ---------- links that arrive from outside: a telegram (?t=) or a luggage challenge (?g=) ---------- */
 const QP = new URLSearchParams(location.search), HP = new URLSearchParams(location.hash.slice(1));
@@ -1910,7 +1928,7 @@ function coverText(){
   $('#cv-k').textContent = inb ? 'A telegram has arrived' : 'The Voyage Home';
   $('#cv-h').textContent = inb ? 'For ' + tc(inbound.to) : 'The Telegram Office'; $('#cv-h').classList.toggle('name', !!inb);
   $('#cv-p').textContent = inb ? 'Sent down the wire by ' + tc(inbound.from) + ", from La Levain's Chinese New Year train, with something enclosed." : got ? (who || 'Someone') + " sent you a telegram. Write one back from the train, with a tin of our cookies enclosed. It's imaginary. For now." : "Going home for reunion dinner once began with a telegram. Send one from our train, with a tin of our cookies enclosed. It's imaginary. For now.";
-  $('#cv-b').textContent = inb ? 'Receive Telegram' : got ? (who ? 'Reply To ' + who : 'Send A Reply') : 'Board The Train'; $('#cv-walk').textContent = got ? 'Board The Train' : 'Write A Telegram'; $('#cv-walk').setAttribute('href', got ? '#dining' : '#write'); $('#cv-walk').hidden = !!inb; $('#cv-draw').hidden = !!inb; $('#cv-story').hidden = !!inb;
+  $('#cv-b').textContent = inb ? 'Receive Telegram' : got ? (who ? 'Reply To ' + who : 'Send A Reply') : 'Walk Down The Train'; $('#cv-walk').textContent = got ? 'Walk Down The Train' : 'Write A Telegram'; $('#cv-walk').setAttribute('href', got ? '#dining' : '#write'); $('#cv-walk').hidden = !!inb; $('#cv-draw').hidden = !!inb; $('#cv-story').hidden = !!inb;
   $('#cv-f').textContent = inb ? 'Best with the sound on.' : 'Six carriages to walk through. Some telegrams come true.';
 }
 const ROUTES = {'':'cover', dining:'dining', write:'write', wire:'wire', luggage:'luggage', studio:'studio', sent:'sent', enter:'enter', terms:'terms'};
