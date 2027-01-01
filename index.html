@@ -707,7 +707,7 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
 .snd .x{display:none}.snd.off .x{display:block}.snd.off .w{display:none}.snd.off{color:rgba(233,211,168,.6)}
 
 /* ---- the story, the route hint, the operator's suggestion, larger luggage words (23 Dec 2026) ---- */
-.story{position:fixed;inset:0;max-width:480px;margin:0 auto;z-index:40;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,rgba(18,8,4,.9),rgba(18,8,4,.82) 40%,rgba(18,8,4,.94));color:#F6E6C8;opacity:0;transition:opacity .45s;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.story{position:fixed;inset:0;max-width:480px;margin:0 auto;z-index:40;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,rgba(18,8,4,.975),rgba(18,8,4,.95) 40%,rgba(18,8,4,.985));color:#F6E6C8;opacity:0;transition:opacity .45s;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .story.on{opacity:1}.story[hidden]{display:none}
 .story .in{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:34px 28px calc(30px + env(safe-area-inset-bottom));text-align:center}
 .story img{width:92px;margin:0 auto 18px;display:block}
@@ -746,6 +746,8 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
 /* ---------- The Portrait Car (23 Dec 2026): a portrait studio, a plate camera, a delivery cabinet ---------- */
 .route{grid-template-columns:repeat(7,1fr)}
 .route a,.route a span{font-size:7.8px!important;letter-spacing:.04em!important}
+@media (min-width:360px){.route a,.route a span{font-size:8.8px!important;letter-spacing:.03em!important}}
+@media (min-width:400px){.route a,.route a span{font-size:9.5px!important}}
 .lg-on{color:#E4CFA6;border-color:rgba(228,207,166,.5);text-decoration:none;display:table;margin-top:16px}
 #studio{background:#120805;color:var(--cream)}
 #studio [hidden]{display:none!important}
@@ -959,6 +961,14 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
 .mb-seg>.mb-face,.mb-seg>.mb-back{right:-1px}
 .mb-face::after,.mb-back::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(60,30,5,.0),rgba(60,30,5,.16));opacity:var(--sh,0)}
 .mb.turning .mb-leaf.hide{visibility:hidden}
+
+/* smallest phones (2 Jan 2027 sweep): the home title ran up under the logo on an iPhone SE-sized screen */
+@media (max-height:600px){
+#cover h1{font-size:32px;margin-top:4px}
+#cover p{font-size:13px;line-height:1.5;margin-bottom:14px}
+#cover .btn{padding-top:13px;padding-bottom:13px}
+#cover #cv-f{display:none}
+}
 </style>
 <link rel="preload" as="image" href="assets/env-front.webp"><link rel="preload" as="image" href="assets/env-flap.webp"><link rel="preload" as="image" href="assets/env-flap-in.webp"><link rel="preload" as="image" href="assets/env-front-open.webp">
 </head>
@@ -1240,9 +1250,9 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
   </div>
 </div>
 
-<script src="desk.js?v=01012337"></script>
-<script src="booth-art.js?v=01012337"></script>
-<script src="booth.js?v=01012337"></script>
+<script src="desk.js?v=01020054"></script>
+<script src="booth-art.js?v=01020054"></script>
+<script src="booth.js?v=01020054"></script>
 <script>
 /* ---------- content: every word and product a visitor sees comes from here ---------- */
 /* Names and flavour notes are taken from the lalevain.com listings (read 16 Dec 2026). */
