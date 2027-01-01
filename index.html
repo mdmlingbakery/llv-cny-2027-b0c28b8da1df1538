@@ -919,6 +919,7 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
 /* Board The Train: the one button the opening waits on */
 .boardgate{position:absolute;left:50%;bottom:max(15%,calc(env(safe-area-inset-bottom) + 70px));z-index:4;width:min(78%,300px);transform:translate(-50%,14px);opacity:0;transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 0 1px rgba(255,226,180,.55) inset,0 16px 34px rgba(40,14,6,.55)}
 .boardgate.on{opacity:1;transform:translate(-50%,0)}
+.boardgate[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){.boardgate{transition:none}}
 @media (max-width:350px){#go-write{letter-spacing:.14em;padding-left:18px}}
 /* Menu pages, second pass (2 Jan 2027, Kien: make it read like a real menu). Each cookie is a round plate in a fine gold ring,
