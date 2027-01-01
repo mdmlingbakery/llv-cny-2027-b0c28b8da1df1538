@@ -121,7 +121,20 @@ function stGlass(){
   stQ('#st-video').style.filter = stLookCSS();
 }
 /* a cabinet portrait is taken at the shape of the glass (close to 4:5) and trimmed to whichever mount is chosen later */
-const stNeed = () => { if(ST.kind === 'strip') return ST.STRIP.cells[0]; const w = ST_ART.camera; return {w:(w[2] - w[0]) * 9, h:(w[3] - w[1]) * 16}; };
+/* THE SHAPE IS THE PRINT (2 Jan 2027, Kien: "i chose 9:16 but after i take the photo, its not 9:16"). The shape chosen before the photograph
+   now decides the card or strip itself, so the camera frames for it and what develops and saves is that shape, with no backdrop added.
+   A card mount is one 4:5 drawing: its top and bottom bands and the window's corners are kept as drawn, and only the plain middle is made taller or shorter. */
+function stCard(){
+  const M = ST_ART.mounts[ST.mount], W = 1080, H0 = 1350, H = ST.shape === 'story' ? 1920 : ST.shape === 'square' ? 1080 : H0, w = M.win;
+  const top = w[1] * H0, bot = (1 - w[3]) * H0;
+  return {M, W, H, H0, x:w[0] * W, y:top, ww:(w[2] - w[0]) * W, hh:H - top - bot, top, bot, c0:H - (1 - M.cap[0]) * H0, below:(M.cap[1] - M.cap[0]) * H0};
+}
+function stStrip(){
+  if(ST.shape === 'story'){ const W = 1080, H = 1920, m = 64, gap = 28, ph = 200, h = Math.floor((H - m * 2 - ph - gap * 3) / 3); return {W, H, cells:[0,1,2].map(i => ({x:m, y:m + i * (h + gap), w:W - m * 2, h})), plate:{x:m, y:H - m - ph, w:W - m * 2, h:ph}}; }
+  if(ST.shape === 'post'){ const W = 1080, H = 1350, m = 60, gap = 30, w = (W - m * 2 - gap) / 2, h = (H - m * 2 - gap) / 2; return {W, H, cells:[[0,0],[1,0],[0,1]].map(q => ({x:m + q[0] * (w + gap), y:m + q[1] * (h + gap), w, h})), plate:{x:m + w + gap + 10, y:m + h + gap, w:w - 20, h}, tall:true}; }
+  return ST.STRIP;
+}
+const stNeed = () => { if(ST.kind === 'strip') return stStrip().cells[0]; const k = stCard(); return {w:k.ww, h:k.hh}; };
 function stThumbs(){ const n = ST.KINDS[ST.kind].n, t = stQ('#st-thumbs'); t.hidden = n === 1; t.innerHTML = Array.from({length:n}, (_, i) => '<i' + (ST.shots[i] ? ' style="background-image:url(' + ST.shots[i].thumb + ')" class="got"' : '') + '></i>').join('');
   stQ('#st-hint').textContent = ST.busy ? 'Hold still.' : n === 1 ? 'Look into the lens. The brass button is the shutter.' : ST.shots.length ? 'Photograph ' + (ST.shots.length + 1) + ' of ' + n + '.' : 'Three photographs, one after another. The brass button starts them.'; }
 async function stOpenCam(){
@@ -197,24 +210,28 @@ async function stCompose(target){
   try{ await Promise.all([document.fonts.load('italic 500 40px "Cormorant Garamond"'), document.fonts.load('600 20px "Josefin Sans"'), document.fonts.load('20px "Special Elite"')]); }catch(e){}
   const name = ST.name || '', sub = 'LA LEVAIN  ·  CHINESE NEW YEAR 2027';
   if(ST.kind === 'cabinet'){
-    const M = ST_ART.mounts[ST.mount], W = 1080, H = 1350, w = M.win; c.width = W * K; c.height = H * K; g.scale(K, K);
-    const x = w[0] * W, y = w[1] * H, ww = (w[2] - w[0]) * W, hh = (w[3] - w[1]) * H;
+    const k = stCard(), M = k.M, W = k.W, H = k.H, x = k.x, y = k.y, ww = k.ww, hh = k.hh; c.width = W * K; c.height = H * K; g.scale(K, K);
     g.fillStyle = '#1b0c05'; g.fillRect(0, 0, W, H); g.drawImage(stTone(ST.shots[0], (ww + 8) * K, (hh + 8) * K, ST.look), x - 4, y - 4, ww + 8, hh + 8);
-    const art = await stLoad(M.src); if(art) g.drawImage(art, 0, 0, W, H);
-    const c0 = M.cap[0] * H, below = (M.cap[1] - M.cap[0]) * H; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = M.ink;
+    const art = await stLoad(M.src);
+    if(art){ if(H === k.H0) g.drawImage(art, 0, 0, W, H); else {
+      /* five bands down the drawing: top, the window's upper corners, the plain middle (the only part resized), its lower corners, bottom */
+      const ah = art.naturalHeight || art.height, aw = art.naturalWidth || art.width, f = ah / k.H0, win0 = k.H0 - k.top - k.bot, keep = Math.min(win0 * .3, hh * .42), mid0 = win0 - keep * 2, mid = hh - keep * 2;
+      [[0, k.top, 0, k.top], [k.top, keep, k.top, keep], [k.top + keep, mid0, k.top + keep, mid], [k.top + keep + mid0, keep, k.top + keep + mid, keep], [k.H0 - k.bot, k.bot, H - k.bot, k.bot]].forEach(b => g.drawImage(art, 0, b[0] * f, aw, b[1] * f, 0, b[2] - .5, W, b[3] + 1));
+    } }
+    const c0 = k.c0, below = k.below; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = M.ink;
     if(name){ let fs = Math.min(56, below * .46); g.font = 'italic 500 ' + fs + 'px "Cormorant Garamond", Georgia, serif'; while(g.measureText(name).width > ww * .72 && fs > 26){ fs -= 2; g.font = 'italic 500 ' + fs + 'px "Cormorant Garamond", Georgia, serif'; } g.fillText(name, W / 2, c0 + below * .36); }
     g.font = '400 16px "Josefin Sans", sans-serif'; try{ g.letterSpacing = '3px'; }catch(e){} g.globalAlpha = .9; g.fillText(sub, W / 2, c0 + below * (name ? .8 : .5)); g.globalAlpha = 1; try{ g.letterSpacing = '0px'; }catch(e){}
     stPostmark(g, x + ww - 74, y + hh - 62, 92, M.stamp);
   }else{
-    const L = ST.STRIP, P = ST_ART.papers[ST.paper]; c.width = L.W * K; c.height = L.H * K; g.scale(K, K);
+    const L = stStrip(), P = ST_ART.papers[ST.paper]; c.width = L.W * K; c.height = L.H * K; g.scale(K, K);
     const paper = await stLoad(P.src); if(paper) stCover(g, paper, 0, 0, L.W, L.H); else { g.fillStyle = '#F3E7CC'; g.fillRect(0, 0, L.W, L.H); }
     L.cells.forEach((cell, i) => { g.fillStyle = P.edge; g.fillRect(cell.x - 10, cell.y - 10, cell.w + 20, cell.h + 20); g.strokeStyle = P.line; g.lineWidth = 2; g.strokeRect(cell.x - 6, cell.y - 6, cell.w + 12, cell.h + 12);
       const s = ST.shots[i] || ST.shots[ST.shots.length - 1]; g.drawImage(stTone(s, cell.w * K, cell.h * K, ST.look), cell.x, cell.y, cell.w, cell.h); });
     const p = L.plate; g.fillStyle = P.edge; g.fillRect(p.x - 10, p.y, p.w + 20, p.h); g.strokeStyle = P.line; g.lineWidth = 2; g.strokeRect(p.x - 4, p.y + 6, p.w + 8, p.h - 12);
-    g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = P.ink; const tx = p.x + 22, tw = p.w - 44 - 150;
+    g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = P.ink; const tx = p.x + 22, tw = L.tall ? p.w - 44 : p.w - 44 - 150;
     if(name){ let fs = 46; g.font = 'italic 500 ' + fs + 'px "Cormorant Garamond", Georgia, serif'; while(g.measureText(name).width > tw && fs > 24){ fs -= 2; g.font = 'italic 500 ' + fs + 'px "Cormorant Garamond", Georgia, serif'; } g.fillText(name, tx, p.y + p.h * .38); }
     g.font = '400 15px "Josefin Sans", sans-serif'; try{ g.letterSpacing = '2px'; }catch(e){} g.globalAlpha = .9; g.fillText('LA LEVAIN', tx, p.y + p.h * (name ? .64 : .42)); g.fillText('CHINESE NEW YEAR 2027', tx, p.y + p.h * (name ? .8 : .62)); g.globalAlpha = 1; try{ g.letterSpacing = '0px'; }catch(e){}
-    stPostmark(g, p.x + p.w - 84, p.y + p.h / 2, 74, P.stamp);
+    stPostmark(g, p.x + p.w - 84, L.tall ? p.y + p.h - 92 : p.y + p.h / 2, 74, P.stamp);
   }
   return c;
 }
@@ -232,7 +249,7 @@ async function stPrint(){
   audio(); const tmp = document.createElement('canvas'); await stCompose(tmp); ST.print = tmp; ST.out = tmp; await stShape();
   stView('st-print'); const out = stQ('#st-out'), ch = stQ('#st-chute'), s = ST_ART.slot, cab = ST.kind === 'cabinet';
   /* the chute starts at the slot and runs down the velvet; the print is a little narrower than the slot */
-  const rig = stQ('#st-cab').getBoundingClientRect(), sw = (s[2] - s[0]) * rig.width, room = innerHeight - (rig.top + s[1] * rig.height) - (innerHeight < 720 ? 232 : 286);
+  const rig = stQ('#st-cab').getBoundingClientRect(), sw = (s[2] - s[0]) * rig.width, room = innerHeight - (rig.top + s[1] * rig.height) - (innerHeight < 720 ? 232 : 286) - (tmp.height / tmp.width > 1.5 ? 30 : 0);   /* a tall print stops short of the heading */
   let pw = sw * (cab ? .9 : .6), ph = pw * tmp.height / tmp.width; if(ph > room){ ph = room; pw = ph * tmp.width / tmp.height; }
   ch.style.left = ((s[0] + s[2]) / 2) * 100 + '%'; ch.style.top = s[1] * rig.height + 'px'; ch.style.width = pw + 'px'; ch.style.height = ph + 14 + 'px'; ch.style.marginLeft = -pw / 2 + 'px';
   out.width = Math.round(pw * 2); out.height = Math.round(ph * 2); out.style.width = pw + 'px'; out.style.height = ph + 'px'; out.getContext('2d').drawImage(tmp, 0, 0, out.width, out.height);
@@ -247,21 +264,7 @@ async function stPrint(){
 /* THE SHAPE IT IS SAVED IN (2 Jan 2027, Kien: give a choice of shapes). The print itself never changes: for a story (9:16) or a post (4:5)
    it is laid on a black lacquer table with a fine gold line, so nothing is cropped. */
 ST.shape = 'print'; try{ ST.shape = store.get('llv27-studio-shape', 'print'); }catch(e){}
-async function stShape(){
-  const src = ST.print; if(!src) return; const nat = src.width / src.height, list = stShapeList();
-  const sh = list.find(s => s[0] === ST.shape) || list[0]; if(!sh[2] || Math.abs(sh[2] - nat) < .02){ ST.out = src; return; }
-  const c = document.createElement('canvas'); c.width = 2160; c.height = Math.round(2160 / sh[2]); const g = c.getContext('2d'), W = c.width, H = c.height;
-  const bg = await stLoad('assets/studio/p_black.jpg'); if(bg) stCover(g, bg, 0, 0, W, H); else { g.fillStyle = '#1C100A'; g.fillRect(0, 0, W, H); }
-  const v = g.createRadialGradient(W / 2, H / 2, W * .3, W / 2, H / 2, H * .75); v.addColorStop(0, 'rgba(10,4,2,0)'); v.addColorStop(1, 'rgba(10,4,2,.6)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
-  g.strokeStyle = 'rgba(201,164,92,.75)'; g.lineWidth = 3; g.strokeRect(54, 54, W - 108, H - 108); g.lineWidth = 1.5; g.strokeRect(70, 70, W - 140, H - 140);
-  const foot = 190, k = Math.min((W - 300) / src.width, (H - 300 - foot) / src.height), pw = src.width * k, ph = src.height * k, px = (W - pw) / 2, py = (H - foot - ph) / 2 + 20;
-  g.save(); g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 70; g.shadowOffsetY = 30; g.fillStyle = '#000'; g.fillRect(px, py, pw, ph); g.restore(); g.drawImage(src, px, py, pw, ph);
-  const ft = g.createLinearGradient(0, H - 300, 0, H - 72); ft.addColorStop(0, 'rgba(14,6,3,0)'); ft.addColorStop(.45, 'rgba(14,6,3,.88)'); ft.addColorStop(1, 'rgba(14,6,3,.88)'); g.fillStyle = ft; g.fillRect(72, H - 300, W - 144, 228);
-  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#E9CF8E'; g.font = '400 30px "Josefin Sans", sans-serif'; try{ g.letterSpacing = '8px'; }catch(e){}
-  g.fillText('LA LEVAIN  ·  THE VOYAGE HOME', W / 2, H - 172); try{ g.letterSpacing = '0px'; }catch(e){}
-  g.font = 'italic 500 38px "Cormorant Garamond", Georgia, serif'; g.fillStyle = '#D8C29A'; g.fillText(SITE_URL.replace(/^https?:\/\//, '').replace(/\/$/, ''), W / 2, H - 118);
-  ST.out = c;
-}
+async function stShape(){ ST.out = ST.print; }     /* the print already is the chosen shape */
 const stShapeList = () => ST.kind === 'cabinet' ? [['print','Portrait 4:5',0], ['story','Story 9:16',9 / 16], ['square','Square 1:1',1]] : [['print','Strip',0], ['story','Story 9:16',9 / 16], ['post','Post 4:5',4 / 5]];
 function stShapes(){
   const list = stShapeList(); if(!list.some(s => s[0] === ST.shape)) ST.shape = 'print'; const el = stQ('#st-shapes'); if(!el) return;
