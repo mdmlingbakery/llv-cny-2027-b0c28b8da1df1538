@@ -36,6 +36,7 @@ function stBuild(){
       <span class="kick">Last carriage</span><h2>The Portrait Car</h2><span class="hair"></span>
       <p>Before a long journey, families sat for a portrait to remember the day. Ours is the last carriage on the train. Take a seat, hold still, and we'll hand you the print.</p>
       <div class="st-kinds" id="st-kinds"></div>
+      <div class="st-row st-shape"><span class="printed">Shape</span><div class="st-chips" id="st-shapes"></div></div>
       <button class="btn" id="st-sit"><span>Sit For A Portrait</span><i></i></button>
       <button class="plink st-up" id="st-pick">Use photos from my phone</button>
       <p class="fine">Photographs stay on your phone. Nothing is uploaded.</p>
@@ -76,7 +77,6 @@ function stBuild(){
     <div class="st-bar st-after" id="st-after">
       <span class="kick" id="st-p-k">From the darkroom</span><b class="st-p-h" id="st-p-h">Your portrait is developing</b>
       <div class="st-acts" id="st-acts" hidden>
-        <div class="st-row st-shape"><span class="printed">Shape</span><div class="st-chips" id="st-shapes"></div></div>
         <button class="btn" id="st-save"><span>Save The Portrait</span><i></i></button>
         <div class="st-two"><button class="btn line" id="st-send">Send It</button><button class="btn line" id="st-again">Sit Again</button></div>
         <button class="plink" id="st-link">Copy the link to the studio</button>
@@ -101,6 +101,7 @@ function stIntro(){
   stStop(); stView('st-intro');
   stQ('#st-kinds').innerHTML = Object.keys(ST.KINDS).map(k => '<button type="button" data-k="' + k + '" aria-pressed="' + (ST.kind === k) + '"><i class="' + k + '"></i><b>' + ST.KINDS[k].name + '</b><span>' + ST.KINDS[k].line + '</span></button>').join('');
   stQ('#st-kinds').querySelectorAll('button').forEach(b => b.onclick = () => { ST.kind = b.dataset.k; stIntro(); });
+  stShapes();
 }
 function stInit(){ stBuild(); stIntro(); ['assets/studio/camera.webp','assets/studio/cabinet.jpg'].forEach(stLoad); }
 function stStop(){ ST.ticks.forEach(clearTimeout); ST.ticks = []; ST.busy = false; if(ST.stream){ try{ ST.stream.getTracks().forEach(t => t.stop()); }catch(e){} ST.stream = null; } const v = document.getElementById('st-video'); if(v) v.srcObject = null; }
@@ -228,7 +229,7 @@ function stFinish(){
 
 /* ---------- the print: out of the cabinet's slot, then it develops ---------- */
 async function stPrint(){
-  audio(); const tmp = document.createElement('canvas'); await stCompose(tmp); ST.print = tmp; ST.out = tmp; stShapes();
+  audio(); const tmp = document.createElement('canvas'); await stCompose(tmp); ST.print = tmp; ST.out = tmp; await stShape();
   stView('st-print'); const out = stQ('#st-out'), ch = stQ('#st-chute'), s = ST_ART.slot, cab = ST.kind === 'cabinet';
   /* the chute starts at the slot and runs down the velvet; the print is a little narrower than the slot */
   const rig = stQ('#st-cab').getBoundingClientRect(), sw = (s[2] - s[0]) * rig.width, room = innerHeight - (rig.top + s[1] * rig.height) - (innerHeight < 720 ? 232 : 286);
@@ -245,7 +246,7 @@ async function stPrint(){
 }
 /* THE SHAPE IT IS SAVED IN (2 Jan 2027, Kien: give a choice of shapes). The print itself never changes: for a story (9:16) or a post (4:5)
    it is laid on a black lacquer table with a fine gold line, so nothing is cropped. */
-ST.shape = 'print';
+ST.shape = 'print'; try{ ST.shape = store.get('llv27-studio-shape', 'print'); }catch(e){}
 async function stShape(){
   const src = ST.print; if(!src) return; const nat = src.width / src.height, list = stShapeList();
   const sh = list.find(s => s[0] === ST.shape) || list[0]; if(!sh[2] || Math.abs(sh[2] - nat) < .02){ ST.out = src; return; }
@@ -265,8 +266,7 @@ const stShapeList = () => ST.kind === 'cabinet' ? [['print','Portrait 4:5',0], [
 function stShapes(){
   const list = stShapeList(); if(!list.some(s => s[0] === ST.shape)) ST.shape = 'print'; const el = stQ('#st-shapes'); if(!el) return;
   el.innerHTML = list.map(s => '<button type="button" data-s="' + s[0] + '" aria-pressed="' + (ST.shape === s[0]) + '">' + s[1] + '</button>').join('');
-  el.querySelectorAll('button').forEach(b => b.onclick = async () => { ST.shape = b.dataset.s; stShapes(); await stShape(); stSay(ST.shape === 'print' ? 'It will be saved as the print itself.' : 'It will be saved as a ' + (list.find(s => s[0] === ST.shape) || list[0])[1] + ' picture.'); });
-  stShape();
+  el.querySelectorAll('button').forEach(b => b.onclick = () => { ST.shape = b.dataset.s; store.set('llv27-studio-shape', ST.shape); stShapes(); });
 }
 const stFile = () => new Promise(res => ST.out.toBlob(b => res(b ? new File([b], ST.kind === 'cabinet' ? 'la-levain-portrait.jpg' : 'la-levain-carriage-strip.jpg', {type:'image/jpeg'}) : null), 'image/jpeg', .95));
 async function stSave(){

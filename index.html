@@ -863,7 +863,7 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
 .st-kinds button{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:11px;padding-left:13px!important}
 .st-kinds i,.st-kinds i.strip,.st-kinds i.cabinet{position:static;grid-row:1 / span 2;transform:none;margin:0;left:auto;top:auto}
 .st-kinds b{align-self:end}.st-kinds span{align-self:start}
-.st-shape{margin:0 0 10px;justify-content:center}.st-shape .printed{width:auto}.st-shape .st-chips{flex:none}
+.st-shape{margin:12px 0 4px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px}.st-shape .printed{width:auto;color:#E4CFA6}.st-shape .st-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.st-shape .st-chips button{padding:9px 2px 8px;font-size:9px;letter-spacing:.1em;white-space:nowrap}
 @media (max-height:720px){.st-shape{margin-bottom:7px}.st-shape .st-chips button{padding:6px 8px 5px;font-size:8.5px}}
 /* Luggage Car (2 Jan 2027, Kien: make the case look like the real one): the tray, the closed case and the jar lids are pictures
    cut by build_llv_car_art.py from artwork made off the real shoot photos */
@@ -883,16 +883,16 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
 .mb-wrap{padding:6px 14px 0}
 .mb{position:relative;width:min(100%,calc((100dvh - 150px) * .714),430px);aspect-ratio:900/1260;margin:0 auto;perspective:1700px;container-type:inline-size;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:pan-y}
 .mb::before{content:"";position:absolute;inset:1.2% -1.6% -1.4% 1%;background:#E9DDC2;box-shadow:0 0 0 1px rgba(120,90,40,.35),3px 3px 0 #DCCDAB,0 24px 40px rgba(0,0,0,.6);border-radius:1px}
-.mb-leaf{position:absolute;inset:0;transform-origin:left center;transition:transform .75s cubic-bezier(.5,.05,.3,1),box-shadow .75s;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#F5EDDC url(assets/menu/page.jpg) center/100% 100%;box-shadow:inset 8px 0 14px -8px rgba(70,40,10,.45),0 1px 2px rgba(0,0,0,.3);pointer-events:none;overflow:hidden}
+.mb-leaf{position:absolute;inset:0;transform-origin:left center;transition:none;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#F5EDDC url(assets/menu/page.jpg) center/100% 100%;box-shadow:inset 8px 0 14px -8px rgba(70,40,10,.45),0 1px 2px rgba(0,0,0,.3);pointer-events:none;overflow:hidden}
 .mb-leaf.now{pointer-events:auto}
 .mb-leaf.turned{transform:rotateY(-178deg);box-shadow:none}
 .mb-leaf[data-i="0"]{background:#B4451C url(assets/menu/cover.jpg) center/100% 100%;box-shadow:inset 10px 0 12px -8px rgba(40,10,0,.55),0 2px 4px rgba(0,0,0,.4)}
 .mb-cover{position:absolute;inset:0;color:#F0D9A0}
-.mb-logo{position:absolute;left:38.6%;top:40.2%;width:30cqw;transform:translate(-50%,-50%);filter:sepia(1) saturate(1.6) brightness(.95);opacity:.95}
-.mb-title{position:absolute;left:29%;right:6%;top:73.2%;text-align:left}
-.mb-title b{display:block;font-family:var(--font-body);font-weight:400;font-size:7.4cqw;letter-spacing:.34em;text-transform:uppercase;line-height:1}
-.mb-title span{display:block;font-family:var(--font-print);font-style:italic;font-weight:500;font-size:3.5cqw;margin-top:1.4cqw;color:#F3E2B8;white-space:nowrap}
-.mb-open{position:absolute;right:9%;bottom:6.2%;font-family:var(--font-body);font-style:normal;font-weight:500;font-size:2.7cqw;letter-spacing:.3em;text-transform:uppercase;animation:mbhint 1.8s ease-in-out infinite}
+.mb-logo{position:absolute;left:36.6%;top:36.4%;width:26cqw;transform:translate(-50%,-50%);filter:sepia(1) saturate(1.6) brightness(.95);opacity:.95}
+.mb-title{position:absolute;left:24%;right:6%;top:73.4%;text-align:center}
+.mb-title b{display:block;font-family:var(--font-body);font-weight:400;font-size:7cqw;letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;line-height:1}
+.mb-title span{display:block;font-family:var(--font-print);font-style:italic;font-weight:500;font-size:3.7cqw;margin-top:2.2cqw;color:#F3E2B8;white-space:nowrap}
+.mb-open{position:absolute;right:7%;bottom:9.6%;font-family:var(--font-body);font-style:normal;font-weight:500;font-size:2.7cqw;letter-spacing:.3em;text-transform:uppercase;animation:mbhint 1.8s ease-in-out infinite}
 @keyframes mbhint{0%,100%{opacity:.55}50%{opacity:1}}
 .mb-page{position:absolute;inset:0;padding:9.5cqw 9.5cqw 13cqw 10.5cqw;display:flex;flex-direction:column}
 .mb-page .course{font-size:2.5cqw;margin:0 0 2.4cqw;gap:3cqw}
@@ -921,6 +921,38 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
 .boardgate.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.boardgate{transition:none}}
 @media (max-width:350px){#go-write{letter-spacing:.14em;padding-left:18px}}
+/* Menu pages, second pass (2 Jan 2027, Kien: make it read like a real menu). Each cookie is a round plate in a fine gold ring,
+   left then right, with the name set large and a small ornament between the two. */
+.mb-page .dish{grid-template-columns:25cqw 1fr;gap:4.6cqw;align-items:center;padding:2.6cqw 0;border-top:0;position:relative}
+.mb-page .dish+.dish{margin-top:2.4cqw;padding-top:6.2cqw}
+.mb-page .dish+.dish::before{content:"";position:absolute;left:50%;top:0;width:44cqw;height:3.4cqw;transform:translateX(-50%);background:
+  linear-gradient(#B08B4A,#B08B4A) left center/18cqw 1px no-repeat,linear-gradient(#B08B4A,#B08B4A) right center/18cqw 1px no-repeat,var(--foil);
+  -webkit-mask:linear-gradient(#000,#000) left center/18cqw 1px no-repeat,linear-gradient(#000,#000) right center/18cqw 1px no-repeat,url(assets/swirl.png) center/3.4cqw no-repeat;
+  mask:linear-gradient(#000,#000) left center/18cqw 1px no-repeat,linear-gradient(#000,#000) right center/18cqw 1px no-repeat,url(assets/swirl.png) center/3.4cqw no-repeat}
+.mb-page .dish img{width:25cqw;height:25cqw;padding:0;border-radius:50%;background:none;box-shadow:0 0 0 .5cqw #F7EFDD,0 0 0 .75cqw #B08B4A,0 0 0 1.5cqw #F7EFDD,0 0 0 1.7cqw rgba(176,139,74,.7),0 2.4cqw 4cqw rgba(70,40,10,.28)}
+.mb-page .dish:nth-of-type(even){grid-template-columns:1fr 25cqw}
+.mb-page .dish:nth-of-type(even) img{order:2}
+.mb-page .dish:nth-of-type(even)>div{text-align:right}
+.mb-page .dish:nth-of-type(even) .do{justify-content:flex-end}
+.mb-page .dish h3{font-size:5.2cqw;line-height:1.08;font-weight:500;letter-spacing:.005em}
+.mb-page .dish p{font-size:3.8cqw;line-height:1.22;margin-top:1cqw;color:#5b4330}
+.mb-page .mark{border:0;padding:0;margin:0 0 1.2cqw;font-size:2.2cqw;letter-spacing:.34em;background:none!important;color:#B0561C!important}
+.mb-page .mark.signature{color:#9A6B1F!important}
+.mb-page .do{margin-top:1.4cqw;gap:0 4.4cqw}
+.mb-page .do a,.mb-page .do button{font-size:2.45cqw;letter-spacing:.24em;padding:1.4cqw 0 .7cqw}
+.mb-page .course{font-size:2.7cqw;letter-spacing:.4em;margin:1cqw 0 3cqw;color:#8A6A3C}
+.mb-page .course::before,.mb-page .course::after{background:rgba(176,139,74,.55)}
+.mb-page{padding:10cqw 10cqw 13cqw 10.5cqw}
+@property --sh{syntax:'<number>';inherits:false;initial-value:0}
+/* the curved turn: the page is cut into strips hinged to one another, so it bends as it goes over */
+.mb-flip{position:absolute;inset:0;z-index:60;transform-style:preserve-3d;pointer-events:none}
+.mb-seg{position:absolute;top:0;bottom:0;left:0;transform-origin:left center;transform-style:preserve-3d}
+.mb-seg>.mb-seg{left:100%}
+.mb-face,.mb-back{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mb-face>.mb-leaf{position:absolute;top:0;bottom:0;transform:none!important;transition:none;box-shadow:none}
+.mb-back{transform:rotateY(180deg);background:#EFE5CE url(assets/menu/page.jpg) center/cover}
+.mb-face::after,.mb-back::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(60,30,5,.0),rgba(60,30,5,.16));opacity:var(--sh,0)}
+.mb.turning .mb-leaf.hide{visibility:hidden}
 </style>
 <link rel="preload" as="image" href="assets/env-front.webp"><link rel="preload" as="image" href="assets/env-flap.webp"><link rel="preload" as="image" href="assets/env-flap-in.webp"><link rel="preload" as="image" href="assets/env-front-open.webp">
 </head>
@@ -1433,7 +1465,7 @@ function audio(){
 }
 /* sampled sounds (a real key strike, the margin bell, the stamp, the carriage rumble). They load after the first tap; until then, and if one fails, the code-made sound plays */
 const SFX = {}; let rumble = null;
-function loadSfx(){ ['key1','key2','bell','stamp','train','shutter','print'].forEach(n => { try{ fetch('assets/sfx/' + n + '.wav').then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => new Promise((ok, no) => ac.decodeAudioData(b, ok, no))).then(buf => { SFX[n] = buf; if(n === 'train') bed(); }).catch(() => {}); }catch(e){} }); }
+function loadSfx(){ ['key1','key2','bell','stamp','train','shutter','print','page'].forEach(n => { try{ fetch('assets/sfx/' + n + '.wav').then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => new Promise((ok, no) => ac.decodeAudioData(b, ok, no))).then(buf => { SFX[n] = buf; if(n === 'train') bed(); }).catch(() => {}); }catch(e){} }); }
 function play(n, vol, rate){ if(!soundOn || !ac || !SFX[n]) return false; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = SFX[n]; s.playbackRate.value = rate || 1; g.gain.value = vol; s.connect(g).connect(out); s.start(); return true; }
 /* the carriage under the whole site (20 Dec 2026): an 18 s loop that starts with the first tap, sits low under everything,
    is fuller at the window and in the arrival film, and drops right down in the Wire Room so the Morse tones stay clear */
@@ -1696,27 +1728,50 @@ $('#terms-list').innerHTML = TERMS.map(x => '<li><span>' + x + '</span></li>').j
 
 /* ---------- the dining car ---------- */
 const MB = {at:0, n:0, moved:false};
-function mbSound(){ try{ if(typeof snd === 'function' && snd() && ac){ const t0 = ac.currentTime; burst(t0, .16, 'bandpass', 2600, .7, .06); burst(t0 + .12, .1, 'highpass', 3600, .6, .035); } }catch(e){} }
+function mbSound(){ try{ if(typeof snd === 'function' && snd() && ac){ if(play('page', .7, .94 + Math.random() * .12)) return; const t0 = ac.currentTime; burst(t0, .16, 'bandpass', 2600, .7, .06); burst(t0 + .12, .1, 'highpass', 3600, .6, .035); } }catch(e){} }
 function mbShow(quiet){
   document.querySelectorAll('#mb .mb-leaf').forEach(l => { const i = +l.dataset.i; l.classList.toggle('turned', i < MB.at); l.classList.toggle('now', i === MB.at); if(i === MB.at) l.removeAttribute('inert'); else l.setAttribute('inert', ''); });
   $('#mb-at').textContent = MB.at ? 'Page ' + MB.at + ' of ' + (MB.n - 1) : 'The cover';
   $('#mb-prev').disabled = MB.at === 0; const nx = $('#mb-next'); nx.disabled = MB.at === MB.n - 1; nx.textContent = MB.at === 0 ? 'Open The Menu' : 'Turn The Page';
 }
-function mbGo(d){ const to = MB.at + d; if(to < 0 || to >= MB.n) return; audio(); MB.at = to; mbShow(); mbSound(); }
+/* The page that turns is a copy cut into six strips, each hinged to the one before. The first strip carries the page over;
+   the others bend a little at mid-turn and straighten as it lands, so the free edge leads like real paper. */
+function mbGo(d){
+  const to = MB.at + d; if(to < 0 || to >= MB.n || MB.busy) return; audio();
+  const mb = $('#mb'), moving = mb.querySelector('.mb-leaf[data-i="' + (d > 0 ? MB.at : to) + '"]');
+  if(reduce() || !moving || !moving.animate){ MB.at = to; mbShow(); mbSound(); return; }
+  MB.busy = true; const N = 6, W = mb.clientWidth, dur = 1050, fwd = d > 0;
+  const flip = document.createElement('div'); flip.className = 'mb-flip'; let parent = flip; const segs = [];
+  for(let k = 0; k < N; k++){
+    const s = document.createElement('div'); s.className = 'mb-seg'; s.style.width = (k ? 100 : 100 / N) + '%';
+    const f = document.createElement('div'); f.className = 'mb-face'; const c = moving.cloneNode(true); c.classList.remove('turned','hide'); c.classList.add('now'); c.style.left = (-k * W / N) + 'px'; c.style.width = W + 'px'; c.setAttribute('inert', '');
+    f.appendChild(c); const bk = document.createElement('div'); bk.className = 'mb-back'; s.appendChild(f); s.appendChild(bk); parent.appendChild(s); parent = s; segs.push(s);
+  }
+  mb.classList.add('turning');
+  /* going forward the page underneath is already the next one; going back the old page stays until the returning one lands */
+  if(fwd){ MB.at = to; mbShow(); mb.querySelector('.mb-leaf[data-i="' + (to - 1) + '"]').classList.add('hide'); } else moving.classList.add('hide');
+  mb.appendChild(flip); mbSound();
+  const ease = 'cubic-bezier(.4,.05,.3,1)', bend = fwd ? -9 : -8;   /* past a right angle the page is off the left of the screen, so that part is kept short */
+  const main = segs[0].animate(fwd ? [{transform:'rotateY(0deg)'}, {transform:'rotateY(-96deg)', offset:.84}, {transform:'rotateY(-180deg)'}] : [{transform:'rotateY(-180deg)'}, {transform:'rotateY(-96deg)', offset:.16}, {transform:'rotateY(0deg)'}], {duration:dur, easing:ease, fill:'forwards'});
+  segs.slice(1).forEach((s, i) => s.animate([{transform:'rotateY(0deg)'}, {transform:'rotateY(' + bend + 'deg)', offset:fwd ? .4 : .5}, {transform:'rotateY(' + (fwd ? bend * .5 : -bend * .2) + 'deg)', offset:fwd ? .84 : .9}, {transform:'rotateY(0deg)'}], {duration:dur, easing:'ease-in-out', fill:'forwards'}));
+  segs.forEach((s, i) => s.querySelectorAll(':scope > .mb-face, :scope > .mb-back').forEach(el => el.animate([{'--sh':0}, {'--sh':.5 + i * .12, offset:.5}, {'--sh':0}], {duration:dur})));
+  const end = () => { flip.remove(); mb.classList.remove('turning'); mb.querySelectorAll('.mb-leaf.hide').forEach(l => l.classList.remove('hide')); if(!fwd){ MB.at = to; } mbShow(true); MB.busy = false; };
+  main.onfinish = end; setTimeout(() => { if(MB.busy) end(); }, dur + 300);
+}
 function dining(){
   const words = ['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen'];
   $('#dn-p').textContent = (words[COOKIES.length] || COOKIES.length) + ' cookies, each baked by hand in Singapore. Turn the pages of the menu, order a tin for the table, or enclose one in a telegram.';
   const dish = c => '<article class="dish"><img loading="lazy" src="assets/cookies/' + c.id + '.jpg" alt="A plate of ' + c.name + '"><div>' + (MARK[c.id] ? '<em class="mark ' + MARK[c.id].toLowerCase() + '">' + MARK[c.id] + '</em>' : '') + '<h3>' + c.name + '</h3><p>' + c.flav + '</p><div class="do"><a href="' + SHOP + c.slug + '" target="_blank" rel="noopener">Order</a><button type="button" data-enc="' + c.id + '">Enclose In A Telegram</button></div></div></article>';
   /* THE MENU BOOK (2 Jan 2027, Kien: a real menu whose pages turn). A cover, the front table, the trolley three to a page, a back page. */
   const front = COOKIES.filter(c => FRONT.includes(c.id)), rest = COOKIES.filter(c => !FRONT.includes(c.id)), leaves = [];
-  leaves.push('<div class="mb-cover"><img class="mb-logo" src="assets/llv-logo-white.png" alt="La Levain"><div class="mb-title"><b>Menu</b><span>The Voyage Home · Chinese New Year 2027</span></div><em class="mb-open">Tap to open</em></div>');
-  leaves.push('<div class="mb-page"><div class="course">At The Front Table</div>' + front.map(dish).join('') + '<p class="mb-note">Two new cookies this year, set out first.</p></div>');
+  leaves.push('<div class="mb-cover"><img class="mb-logo" src="assets/llv-logo-white.png" alt="La Levain"><div class="mb-title"><b>Menu</b><span>Chinese New Year Artisan Collection</span></div><em class="mb-open">Tap to open</em></div>');
+  leaves.push('<div class="mb-page"><div class="course">At The Front Table</div>' + front.map(dish).join('') + '</div>');
   for(let i = 0; i < rest.length; i += 2) leaves.push('<div class="mb-page"><div class="course">From The Trolley</div>' + rest.slice(i, i + 2).map(dish).join('') + '</div>');
   leaves.push('<div class="mb-page mb-last"><div class="foil" aria-hidden="true"></div><div class="made">Handmade in Singapore</div><p class="mb-note">Every cookie here is baked by hand in our kitchen. Order a tin for the table, or enclose one in a telegram.</p><a class="btn" href="#write"><span>Write A Telegram</span><i></i></a><button type="button" class="plink" id="mb-first">Back to the cover</button></div>');
   const mb = $('#mb'); MB.n = leaves.length; MB.at = Math.min(MB.at, MB.n - 1);
   mb.innerHTML = leaves.map((h, i) => '<section class="mb-leaf" data-i="' + i + '" style="z-index:' + (leaves.length - i) + '">' + h + '<span class="mb-no">' + (i ? i + ' / ' + (leaves.length - 1) : '') + '</span></section>').join('');
   mbShow(true);
-  $('#mb-prev').onclick = () => mbGo(-1); $('#mb-next').onclick = () => mbGo(1); $('#mb-first').onclick = () => { MB.at = 0; mbShow(); mbSound(); };
+  $('#mb-prev').onclick = () => mbGo(-1); $('#mb-next').onclick = () => mbGo(1); $('#mb-first').onclick = () => { if(MB.busy) return; MB.at = 0; mbShow(); mbSound(); };
   mb.onclick = e => { if(e.target.closest('a,button')) return; if(MB.moved){ MB.moved = false; return; } const r = mb.getBoundingClientRect(); mbGo(e.clientX - r.left < r.width * .28 ? -1 : 1); };
   let sx = null, sy = 0;
   mb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
