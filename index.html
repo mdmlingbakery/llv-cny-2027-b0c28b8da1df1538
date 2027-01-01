@@ -865,6 +865,57 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
 .st-kinds b{align-self:end}.st-kinds span{align-self:start}
 .st-shape{margin:0 0 10px;justify-content:center}.st-shape .printed{width:auto}.st-shape .st-chips{flex:none}
 @media (max-height:720px){.st-shape{margin-bottom:7px}.st-shape .st-chips button{padding:6px 8px 5px;font-size:8.5px}}
+/* Luggage Car (2 Jan 2027, Kien: make the case look like the real one): the tray, the closed case and the jar lids are pictures
+   cut by build_llv_car_art.py from artwork made off the real shoot photos */
+.lg-case{aspect-ratio:1;max-height:264px;padding:0;background:url(assets/lug/tray.webp) center/100% 100% no-repeat;box-shadow:0 20px 30px rgba(0,0,0,.6),0 3px 6px rgba(0,0,0,.5)}
+.lg-case::before,.lg-case::after,.lg-case .c,.lg-handle{display:none!important}
+.lg-case .well{position:absolute;inset:0;display:block;padding:0;background:none;box-shadow:none;height:auto}
+.lg-case .well>i{position:absolute;width:34.3%;height:34.3%;max-width:none;aspect-ratio:auto;margin:0;background:none;box-shadow:none;transform:translate(-50%,-50%)}
+.lg-case .well>i:nth-child(1){left:29.5%;top:28.1%}.lg-case .well>i:nth-child(2){left:70.5%;top:28.1%}
+.lg-case .well>i:nth-child(3){left:29.5%;top:68.7%}.lg-case .well>i:nth-child(4){left:70.5%;top:68.7%}
+.lg-case .well>i img{inset:3%;width:94%;height:94%;box-shadow:0 4px 8px rgba(40,20,5,.55)}
+.lg-case .well>i img+b{position:absolute;inset:-1%;background:url(assets/lug/lid.webp) center/100% 100% no-repeat;filter:drop-shadow(0 3px 4px rgba(40,20,5,.5));animation:seat .28s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
+.lg-case .lid{background:url(assets/lug/shut.webp) center/100% 100% no-repeat;box-shadow:0 14px 24px rgba(0,0,0,.5)}
+.lg-case .lid::before{display:none}
+.lg-case .lid::after{content:"";position:absolute;left:50%;top:48.4%;width:25%;height:auto;aspect-ratio:2.6;transform:translate(-50%,-50%);border:0;box-shadow:none;-webkit-mask:none;mask:none;background:url(assets/llv-logo-orange.png) center/contain no-repeat;filter:brightness(.55) saturate(1.3);opacity:.8}
+/* Dining Car menu book (2 Jan 2027). Cover and page are pictures cut by build_llv_car_art.py; everything inside a page is sized
+   from the page's own width, so the book reads the same on a small phone and a large one. */
+.mb-wrap{padding:6px 14px 0}
+.mb{position:relative;width:min(100%,calc((100dvh - 150px) * .714),430px);aspect-ratio:900/1260;margin:0 auto;perspective:1700px;container-type:inline-size;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.mb::before{content:"";position:absolute;inset:1.2% -1.6% -1.4% 1%;background:#E9DDC2;box-shadow:0 0 0 1px rgba(120,90,40,.35),3px 3px 0 #DCCDAB,0 24px 40px rgba(0,0,0,.6);border-radius:1px}
+.mb-leaf{position:absolute;inset:0;transform-origin:left center;transition:transform .75s cubic-bezier(.5,.05,.3,1),box-shadow .75s;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#F5EDDC url(assets/menu/page.jpg) center/100% 100%;box-shadow:inset 8px 0 14px -8px rgba(70,40,10,.45),0 1px 2px rgba(0,0,0,.3);pointer-events:none;overflow:hidden}
+.mb-leaf.now{pointer-events:auto}
+.mb-leaf.turned{transform:rotateY(-178deg);box-shadow:none}
+.mb-leaf[data-i="0"]{background:#B4451C url(assets/menu/cover.jpg) center/100% 100%;box-shadow:inset 10px 0 12px -8px rgba(40,10,0,.55),0 2px 4px rgba(0,0,0,.4)}
+.mb-cover{position:absolute;inset:0;color:#F0D9A0}
+.mb-logo{position:absolute;left:38.6%;top:40.2%;width:30cqw;transform:translate(-50%,-50%);filter:sepia(1) saturate(1.6) brightness(.95);opacity:.95}
+.mb-title{position:absolute;left:29%;right:6%;top:73.2%;text-align:left}
+.mb-title b{display:block;font-family:var(--font-body);font-weight:400;font-size:7.4cqw;letter-spacing:.34em;text-transform:uppercase;line-height:1}
+.mb-title span{display:block;font-family:var(--font-print);font-style:italic;font-weight:500;font-size:3.5cqw;margin-top:1.4cqw;color:#F3E2B8;white-space:nowrap}
+.mb-open{position:absolute;right:9%;bottom:6.2%;font-family:var(--font-body);font-style:normal;font-weight:500;font-size:2.7cqw;letter-spacing:.3em;text-transform:uppercase;animation:mbhint 1.8s ease-in-out infinite}
+@keyframes mbhint{0%,100%{opacity:.55}50%{opacity:1}}
+.mb-page{position:absolute;inset:0;padding:9.5cqw 9.5cqw 13cqw 10.5cqw;display:flex;flex-direction:column}
+.mb-page .course{font-size:2.5cqw;margin:0 0 2.4cqw;gap:3cqw}
+.mb-page .dish{grid-template-columns:24cqw 1fr;gap:4cqw;padding:3.6cqw 0 3cqw;border-top:1px solid rgba(138,106,60,.28)}
+.mb-page .course+.dish{border-top:0;padding-top:0}
+.mb-page .dish img{width:24cqw;height:24cqw;padding:1cqw}
+.mb-page .dish h3{font-size:5.1cqw;line-height:1.1}
+.mb-page .dish p{font-size:4cqw;line-height:1.22;margin-top:.9cqw}
+.mb-page .mark{font-size:2.1cqw;padding:.7cqw 1.7cqw .7cqw 2.2cqw;margin:0 0 1.5cqw}
+.mb-page .do{gap:0 4cqw;margin-top:.8cqw}
+.mb-page .do a,.mb-page .do button{font-size:2.75cqw;letter-spacing:.2em;padding:1.6cqw 0 .8cqw}
+.mb-note{font-family:var(--font-print);font-style:italic;font-weight:500;font-size:4cqw;line-height:1.3;color:#5b4330;text-align:center;margin-top:auto;padding-top:3cqw}
+.mb-no{position:absolute;left:0;right:0;bottom:8.2cqw;text-align:center;font-family:var(--font-print);font-size:3.1cqw;color:#8A6A3C;letter-spacing:.1em}
+.mb-last{align-items:center;justify-content:center;text-align:center;gap:3cqw}
+.mb-last .foil{margin:0 auto 2cqw;width:13cqw;height:12cqw}.mb-last .made{font-size:2.6cqw}
+.mb-last .mb-note{margin-top:2cqw;max-width:60cqw}
+.mb-last .btn{margin-top:4cqw;width:74cqw}.mb-last .plink{color:#6b4a2a;border-color:rgba(107,74,42,.5);font-size:4cqw;margin-top:2cqw;background:none;border-width:0 0 1px;cursor:pointer}
+.mb-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;max-width:430px;margin:16px auto 0}
+.mb-nav button{font-family:var(--font-body);font-weight:500;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:#F0D9A0;background:rgba(26,10,4,.55);border:1px solid rgba(201,164,92,.6);padding:13px 8px 11px;cursor:pointer;min-height:44px}
+.mb-nav button:last-child{background:var(--orange);border-color:var(--orange);color:#fff}
+.mb-nav button:disabled{opacity:.3;cursor:default}
+.mb-nav span{font-family:var(--font-print);font-style:italic;font-size:15.5px;color:#E4CFA6;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.mb-leaf{transition:none}.mb-open{animation:none}}
 </style>
 <link rel="preload" as="image" href="assets/env-front.webp"><link rel="preload" as="image" href="assets/env-flap.webp"><link rel="preload" as="image" href="assets/env-flap-in.webp"><link rel="preload" as="image" href="assets/env-front-open.webp">
 </head>
@@ -912,14 +963,9 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
   <header class="carhead" style="background-image:url(assets/dining.jpg)" role="img" aria-label="Royale tins and plates of cookies laid out on a lacquered side table in the carriage">
     <div class="in"><span class="kick">Second carriage</span><h2>The Dining Car</h2><span class="hair"></span><p id="dn-p"></p></div>
   </header>
-  <div class="sheetpaper menu">
-    <div class="form-head"><img src="assets/llv-logo-orange.png" alt="La Levain"><div class="tg">Menu</div><div class="sub">The Voyage Home · Chinese New Year 2027</div></div>
-    <div class="course">At The Front Table</div>
-    <div class="front" id="front"></div>
-    <div class="course">From The Trolley</div>
-    <div class="dishes" id="dishes"></div>
-    <div class="foil" aria-hidden="true"></div>
-    <div class="made">Handmade in Singapore</div>
+  <div class="mb-wrap">
+    <div class="mb" id="mb" role="group" aria-label="The dining car menu. Turn the pages."></div>
+    <div class="mb-nav"><button type="button" id="mb-prev" aria-label="Previous page">Back</button><span id="mb-at" aria-live="polite"></span><button type="button" id="mb-next" aria-label="Next page">Turn The Page</button></div>
   </div>
   <a class="btn nextcar" href="#write"><small>Next carriage</small>The Telegram Office<i></i></a>
 </section>
@@ -1643,12 +1689,32 @@ $('#e-go').onclick = async () => {
 $('#terms-list').innerHTML = TERMS.map(x => '<li><span>' + x + '</span></li>').join('');
 
 /* ---------- the dining car ---------- */
+const MB = {at:0, n:0, moved:false};
+function mbSound(){ try{ if(typeof snd === 'function' && snd() && ac){ const t0 = ac.currentTime; burst(t0, .16, 'bandpass', 2600, .7, .06); burst(t0 + .12, .1, 'highpass', 3600, .6, .035); } }catch(e){} }
+function mbShow(quiet){
+  document.querySelectorAll('#mb .mb-leaf').forEach(l => { const i = +l.dataset.i; l.classList.toggle('turned', i < MB.at); l.classList.toggle('now', i === MB.at); if(i === MB.at) l.removeAttribute('inert'); else l.setAttribute('inert', ''); });
+  $('#mb-at').textContent = MB.at ? 'Page ' + MB.at + ' of ' + (MB.n - 1) : 'The cover';
+  $('#mb-prev').disabled = MB.at === 0; const nx = $('#mb-next'); nx.disabled = MB.at === MB.n - 1; nx.textContent = MB.at === 0 ? 'Open The Menu' : 'Turn The Page';
+}
+function mbGo(d){ const to = MB.at + d; if(to < 0 || to >= MB.n) return; audio(); MB.at = to; mbShow(); mbSound(); }
 function dining(){
   const words = ['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen'];
-  $('#dn-p').textContent = (words[COOKIES.length] || COOKIES.length) + ' cookies, each baked by hand in Singapore. Order a tin for the table, or enclose one in a telegram.';
+  $('#dn-p').textContent = (words[COOKIES.length] || COOKIES.length) + ' cookies, each baked by hand in Singapore. Turn the pages of the menu, order a tin for the table, or enclose one in a telegram.';
   const dish = c => '<article class="dish"><img loading="lazy" src="assets/cookies/' + c.id + '.jpg" alt="A plate of ' + c.name + '"><div>' + (MARK[c.id] ? '<em class="mark ' + MARK[c.id].toLowerCase() + '">' + MARK[c.id] + '</em>' : '') + '<h3>' + c.name + '</h3><p>' + c.flav + '</p><div class="do"><a href="' + SHOP + c.slug + '" target="_blank" rel="noopener">Order</a><button type="button" data-enc="' + c.id + '">Enclose In A Telegram</button></div></div></article>';
-  $('#front').innerHTML = COOKIES.filter(c => FRONT.includes(c.id)).map(dish).join('');
-  $('#dishes').innerHTML = COOKIES.filter(c => !FRONT.includes(c.id)).map(dish).join('');
+  /* THE MENU BOOK (2 Jan 2027, Kien: a real menu whose pages turn). A cover, the front table, the trolley three to a page, a back page. */
+  const front = COOKIES.filter(c => FRONT.includes(c.id)), rest = COOKIES.filter(c => !FRONT.includes(c.id)), leaves = [];
+  leaves.push('<div class="mb-cover"><img class="mb-logo" src="assets/llv-logo-white.png" alt="La Levain"><div class="mb-title"><b>Menu</b><span>The Voyage Home · Chinese New Year 2027</span></div><em class="mb-open">Tap to open</em></div>');
+  leaves.push('<div class="mb-page"><div class="course">At The Front Table</div>' + front.map(dish).join('') + '<p class="mb-note">Two new cookies this year, set out first.</p></div>');
+  for(let i = 0; i < rest.length; i += 2) leaves.push('<div class="mb-page"><div class="course">From The Trolley</div>' + rest.slice(i, i + 2).map(dish).join('') + '</div>');
+  leaves.push('<div class="mb-page mb-last"><div class="foil" aria-hidden="true"></div><div class="made">Handmade in Singapore</div><p class="mb-note">Every cookie here is baked by hand in our kitchen. Order a tin for the table, or enclose one in a telegram.</p><a class="btn" href="#write"><span>Write A Telegram</span><i></i></a><button type="button" class="plink" id="mb-first">Back to the cover</button></div>');
+  const mb = $('#mb'); MB.n = leaves.length; MB.at = Math.min(MB.at, MB.n - 1);
+  mb.innerHTML = leaves.map((h, i) => '<section class="mb-leaf" data-i="' + i + '" style="z-index:' + (leaves.length - i) + '">' + h + '<span class="mb-no">' + (i ? i + ' / ' + (leaves.length - 1) : '') + '</span></section>').join('');
+  mbShow(true);
+  $('#mb-prev').onclick = () => mbGo(-1); $('#mb-next').onclick = () => mbGo(1); $('#mb-first').onclick = () => { MB.at = 0; mbShow(); mbSound(); };
+  mb.onclick = e => { if(e.target.closest('a,button')) return; if(MB.moved){ MB.moved = false; return; } const r = mb.getBoundingClientRect(); mbGo(e.clientX - r.left < r.width * .28 ? -1 : 1); };
+  let sx = null, sy = 0;
+  mb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
+  mb.addEventListener('touchend', e => { if(sx === null) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null; if(Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.4){ MB.moved = true; mbGo(dx < 0 ? 1 : -1); setTimeout(() => MB.moved = false, 400); } }, {passive:true});
   document.querySelectorAll('#dining [data-enc]').forEach(b => b.onclick = () => { state.cookie = b.dataset.enc; tins(); if(step > 3) step = 3; nav('write'); });
 }
 
@@ -1705,7 +1771,7 @@ function lgTap(jar){
   $('#lg-hint').textContent = ''; LG.got.push(id); LG.tins++; LG.score += 10; $('#lg-score').textContent = LG.score; sPack();
   $('#lg-want').querySelector('[data-id="' + id + '"]').classList.add('got');
   const well = document.querySelectorAll('#lg-well i')[LG.got.length - 1], img = jar.querySelector('img'), full = LG.got.length === 4; if(full) LG.busy = true;
-  const seat = () => { well.innerHTML = '<img src="assets/cookies/' + id + '.jpg" alt="">'; if(full) lgClose(); };
+  const seat = () => { well.innerHTML = '<img src="assets/cookies/' + id + '.jpg" alt=""><b></b>'; if(full) lgClose(); };
   if(reduce()){ jar.classList.add('gone'); seat(); return; }
   const a = img.getBoundingClientRect(), b = well.getBoundingClientRect(), f = img.cloneNode();
   f.className = 'fly'; f.style.cssText = 'left:' + a.left + 'px;top:' + a.top + 'px;width:' + a.width + 'px;height:' + a.height + 'px';
