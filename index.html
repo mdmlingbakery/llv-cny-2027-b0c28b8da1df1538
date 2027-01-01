@@ -969,6 +969,25 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
 #cover .btn{padding-top:13px;padding-bottom:13px}
 #cover #cv-f{display:none}
 }
+
+/* the opening's short story (2 Jan 2027) */
+.opening .op-story{max-width:31ch;margin:18px auto 0;font-family:var(--font-print);font-size:16.5px;line-height:1.5;color:#FBEBD2;text-shadow:0 1px 14px rgba(40,14,6,.85);opacity:0;transform:translateY(8px);transition:opacity 1.2s .9s,transform 1.2s .9s}
+.opening .op-go{margin:20px auto 0;font-size:10.5px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#F6D9A6;opacity:0;transition:opacity 1s 2.1s}
+#cover.pre.title .opening .op-story{opacity:1;transform:none}
+#cover.pre.title .opening .op-go{opacity:1;animation:opgo 2.6s ease-in-out 3.2s infinite}
+@keyframes opgo{0%,100%{opacity:1}50%{opacity:.45}}
+/* legibility over the pale sky: a soft dusk veil behind the words, and the departing line on two short lines */
+.opening::before{content:"";position:absolute;left:-40px;right:-40px;top:-8%;bottom:-10%;z-index:-1;background:radial-gradient(ellipse 62% 56% at 50% 48%,rgba(46,18,8,.58),rgba(46,18,8,.32) 55%,rgba(46,18,8,0) 80%);pointer-events:none}
+.opening .op-story{color:#FFF2DE;font-weight:500;text-shadow:0 1px 2px rgba(40,14,6,.55),0 1px 16px rgba(40,14,6,.9)}
+.opening .op-go{font-size:10px;letter-spacing:.22em;line-height:1.9;max-width:26ch;color:#FFE3B0;text-shadow:0 1px 2px rgba(40,14,6,.7),0 0 14px rgba(40,14,6,.9)}
+.opening .op-go span{display:block}
+@media (max-height:700px){.opening .op-story{font-size:15px;line-height:1.45;margin-top:14px}.opening .op-go{margin-top:14px}}
+@media (max-height:600px){.opening{top:12%}.opening img{width:74px;margin-bottom:12px}.opening .hair{margin-bottom:12px}.opening b{font-size:30px}.opening .op-story{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.opening .op-story,.opening .op-go{transition:none;animation:none}}
+
+/* iPhone Low Power Mode blocks autoplay and shows a grey play button over the video; hide it so the still image shows instead (2 Jan 2027 review) */
+video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
+video::-webkit-media-controls{display:none!important}
 </style>
 <link rel="preload" as="image" href="assets/env-front.webp"><link rel="preload" as="image" href="assets/env-flap.webp"><link rel="preload" as="image" href="assets/env-flap-in.webp"><link rel="preload" as="image" href="assets/env-front-open.webp">
 </head>
@@ -984,7 +1003,7 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
 <section class="screen on" id="cover">
   <video src="assets/window.mp4" poster="assets/cover.jpg" muted loop playsinline autoplay preload="auto" aria-label="A woman in a silk cheongsam reads a card at a train window as the countryside passes, cookies and tea on the table beside her"></video>
   <div class="pano" aria-hidden="true"><i class="far"></i><i class="near"></i></div>
-  <div class="opening"><img src="assets/llv-logo-white.png" alt=""><span class="hair"></span><span class="kick">Chinese New Year 2027</span><b>The Voyage Home</b></div>
+  <div class="opening"><img src="assets/llv-logo-white.png" alt=""><span class="hair"></span><span class="kick">Chinese New Year 2027</span><b>The Voyage Home</b><p class="op-story">There was a time when going home for reunion dinner took days. You packed a case, sent word ahead by telegram, and watched the country roll past the window until your own station came into view. This year, we've put that journey on a train.</p><p class="op-go"><span>The train is departing.</span><span>Tap anywhere to board.</span></p></div>
   <button class="btn boardgate" id="boardgate" hidden><span>Board The Train</span><i></i></button>
   <div class="frame"></div>
   <div class="shade"></div>
@@ -994,7 +1013,7 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
     <h1 id="cv-h">The Telegram Office</h1>
     <span class="hair"></span>
     <p id="cv-p">Going home for reunion dinner once began with a telegram. Send one from our train, with a tin of our cookies enclosed. It's imaginary. For now.</p>
-    <button class="btn" id="go-write"><span id="cv-b">Walk Down The Train</span><i></i></button>
+    <button class="btn" id="go-write"><span id="cv-b">Board The Train</span><i></i></button>
     <div class="walks"><a class="walk" id="cv-walk" href="#write">Write A Telegram</a><a class="walk" id="cv-draw" href="#enter">This Week's Draw</a><a class="walk" id="cv-photo" href="#studio">Take A Portrait</a><a class="walk" id="cv-story" href="#">The Story</a><a class="walk" id="cv-again" href="#" hidden>Read It Again</a></div>
     <p class="fine" id="cv-f">Six carriages to walk through. Some telegrams come true.</p>
   </div>
@@ -1028,7 +1047,7 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
   <div class="ask"><div class="rom" id="rom" aria-hidden="true"><span>I</span><span>II</span><span>III</span><span>IV</span></div><span class="kick" id="ask-n"></span><h2 id="ask-q"></h2></div>
   <div class="sheetpaper">
     <div class="form-head"><img src="assets/llv-logo-orange.png" alt="La Levain"><div class="tg">Telegram</div><div class="sub">The Voyage Home · Chinese New Year 2027</div></div>
-    <div class="form-meta"><div>Office of origin<b>Dining Car</b></div><div>Charge<b>One Smile</b></div><div>Form<b>T. 1</b></div></div>
+    <div class="form-meta"><div>Office of origin<b>Telegram Office</b></div><div>Charge<b>Prepaid</b></div><div>Form<b>T. 1</b></div></div>
 
     <button type="button" class="typed" id="t-to" data-go="1" hidden><span class="printed">To</span><span id="tv-to"></span><u>change</u></button>
     <div class="rule" id="s-to"><label class="printed" for="to">To</label><input id="to" maxlength="18" placeholder="Their name" autocomplete="off" autocapitalize="characters" enterkeyhint="next"></div>
@@ -1169,7 +1188,7 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
       <button class="wr-key" id="wr-key" aria-label="Morse key. Quick tap for a dot, hold for a dash."><img src="assets/telegraph-key.jpg?v=2" alt="" draggable="false"><i class="glow"></i><i class="wr-spot" id="wr-spot"><b></b><em>Press here</em></i><span class="wr-how" id="wr-how">Press the black knob · quick for a dot, hold for a dash</span></button>
       <div class="wr-alt" id="wr-alt"><span>Or use these</span><button id="wr-dot" aria-label="Dot"><i class="d"></i>Dot</button><button id="wr-dash" aria-label="Dash"><i class="a"></i>Dash</button></div>
       <div class="wr-skip" id="wr-skip" hidden><button class="plink" id="wr-skipb">Send your own message in Morse</button></div>
-      <div class="wr-skip" id="wr-op" hidden><button class="plink" id="wr-decode">Stuck? Let the operator decode it</button></div>
+      <div class="wr-skip" id="wr-op" hidden><button class="plink" id="wr-decode">Let the operator decode it</button></div>
       <div class="wr-done" id="wr-done" hidden>
         <span class="kick">Sent down the wire</span><b id="wr-sent"></b><p id="wr-time"></p>
         <button class="btn" id="wr-own"><span>Now Send Your Own</span><i></i></button>
@@ -1250,9 +1269,9 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
   </div>
 </div>
 
-<script src="desk.js?v=01020054"></script>
-<script src="booth-art.js?v=01020054"></script>
-<script src="booth.js?v=01020054"></script>
+<script src="desk.js?v=01020149"></script>
+<script src="booth-art.js?v=01020149"></script>
+<script src="booth.js?v=01020149"></script>
 <script>
 /* ---------- content: every word and product a visitor sees comes from here ---------- */
 /* Names and flavour notes are taken from the lalevain.com listings (read 16 Dec 2026). */
@@ -1895,7 +1914,7 @@ function lgEnd(){
   lgLater(() => {
     c.classList.remove('on'); $('#lg-play').hidden = true; $('#lg-end').hidden = false; $('#lg-end').scrollTop = 0;
     $('#lg-r-cases').textContent = LG.cases; $('#lg-r-tins').textContent = LG.tins; $('#lg-r-score').textContent = LG.score;
-    const lines = [LG.cases === 0 ? 'THE TRAIN LEFT WITH AN EMPTY HOLD STOP' : LG.cases < 3 ? 'A RESPECTABLE START STOP THE PORTER HAS SEEN FASTER STOP' : LG.cases < 5 ? 'TIDY WORK STOP THE PORTER TIPS HIS CAP STOP' : 'THE PORTER WOULD LIKE A WORD ABOUT A JOB STOP'];
+    const lines = [LG.tins === 0 ? 'THE TRAIN LEFT WITH AN EMPTY HOLD STOP' : LG.cases === 0 ? 'A FEW TINS ABOARD STOP NO CASE CLOSED IN TIME STOP' : LG.cases < 3 ? 'A RESPECTABLE START STOP THE PORTER HAS SEEN FASTER STOP' : LG.cases < 5 ? 'TIDY WORK STOP THE PORTER TIPS HIS CAP STOP' : 'THE PORTER WOULD LIKE A WORD ABOUT A JOB STOP'];
     const d = LG.dare;
     if(d) lines.push(LG.score > d.score ? 'YOU BEAT ' + d.name + ' BY ' + (LG.score - d.score) + ' STOP' : LG.score === d.score ? 'A DEAD HEAT WITH ' + d.name + ' STOP' : d.name + ' STILL LEADS BY ' + (d.score - LG.score) + ' STOP');
     $('#lg-line').innerHTML = lines.map(ink).join('<br>');
@@ -1989,7 +2008,7 @@ function opening(){
   const t2 = []; const later2 = (f, ms) => t2.push(setTimeout(f, ms));
   const done = ms => { if(over) return; over = true; t2.forEach(clearTimeout); c.classList.remove('pre','title'); setTimeout(() => { c.classList.add('ready'); story(1); }, ms); };
   later2(() => c.classList.add('title'), 350);
-  later2(() => { g.hidden = false; requestAnimationFrame(() => g.classList.add('on')); }, reduce() ? 0 : 1500);
+  /* 2 Jan 2027 (Kien): no button on the opening; the short story ends with "tap anywhere to board" and any tap boards */
   const board = () => {
     if(boarded) return; boarded = true; audio(); try{ soundWake(); }catch(e){}
     g.classList.remove('on'); setTimeout(() => g.hidden = true, 500);
@@ -2024,7 +2043,7 @@ function coverText(){
   $('#cv-k').textContent = inb ? 'A telegram has arrived' : 'The Voyage Home';
   $('#cv-h').textContent = inb ? 'For ' + tc(inbound.to) : 'The Telegram Office'; $('#cv-h').classList.toggle('name', !!inb);
   $('#cv-p').textContent = inb ? 'Sent down the wire by ' + tc(inbound.from) + ", from La Levain's Chinese New Year train, with something enclosed." : got ? (who || 'Someone') + " sent you a telegram. Write one back from the train, with a tin of our cookies enclosed. It's imaginary. For now." : "Going home for reunion dinner once began with a telegram. Send one from our train, with a tin of our cookies enclosed. It's imaginary. For now.";
-  $('#cv-b').textContent = inb ? 'Receive Telegram' : got ? (who ? 'Reply To ' + who : 'Send A Reply') : 'Walk Down The Train'; $('#cv-walk').textContent = got ? 'Walk Down The Train' : 'Write A Telegram'; $('#cv-walk').setAttribute('href', got ? '#dining' : '#write'); $('#cv-walk').hidden = !!inb; $('#cv-draw').hidden = !!inb; $('#cv-story').hidden = !!inb;
+  $('#cv-b').textContent = inb ? 'Receive Telegram' : got ? (who ? 'Reply To ' + who : 'Send A Reply') : 'Board The Train'; $('#cv-walk').textContent = got ? 'Board The Train' : 'Write A Telegram'; $('#cv-walk').setAttribute('href', got ? '#dining' : '#write'); $('#cv-walk').hidden = !!inb; $('#cv-draw').hidden = !!inb; $('#cv-story').hidden = !!inb;
   $('#cv-f').textContent = inb ? 'Best with the sound on.' : 'Six carriages to walk through. Some telegrams come true.';
 }
 const ROUTES = {'':'cover', dining:'dining', write:'write', wire:'wire', luggage:'luggage', studio:'studio', sent:'sent', enter:'enter', terms:'terms'};
